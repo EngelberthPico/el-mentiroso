@@ -102,28 +102,164 @@
    d = mentira "de la casa" que pone el juego.
    ========================================================= */
 const PREGUNTAS = [
-  // ---- Mundo raro ----
-  {c:'mundo', q:'En Escocia, el animal nacional es el ___.', a:'unicornio', d:'dragón'},
-  {c:'mundo', q:'La Torre Eiffel puede crecer hasta 15 centímetros en verano por culpa del ___.', a:'calor', alt:['sol','calor del verano'], d:'viento'},
-  {c:'mundo', q:'En Japón hay una isla llena de ___ que los turistas visitan para alimentarlos.', a:'conejos', alt:['conejo','conejitos'], d:'tortugas'},
-  {c:'mundo', q:'En Japón existe un hotel donde la recepción la atienden ___.', a:'robots dinosaurio', alt:['robots','robot','dinosaurios','dinosaurios robot','robot dinosaurio','dinosaurios robots'], d:'payasos'},
-  {c:'mundo', q:'En Suiza es ilegal tener un solo ___, porque se sienten solos.', a:'cuy', alt:['cuyo','cuyes','cobayo','cobaya','conejillo de indias','cuyos'], d:'hámster'},
-  {c:'mundo', q:'El país con más pirámides del mundo no es Egipto, sino ___.', a:'Sudán', d:'México'},
-  {c:'mundo', q:'En Venus, un día dura más que un ___.', a:'año', alt:['año en venus','año venusiano'], d:'mes'},
-  {c:'mundo', q:'Un rayo es unas ___ veces más caliente que la superficie del Sol.', a:'cinco', alt:['5'], d:'cien'},
-  {c:'mundo', q:'La Mona Lisa no tiene ___.', a:'cejas', alt:['ceja','pestañas','cejas ni pestañas'], d:'sonrisa'},
-  {c:'mundo', q:'El nombre Google viene de “googol”: un 1 seguido de ___ ceros.', a:'cien', alt:['100'], d:'mil'},
-  {c:'mundo', q:'El himno nacional de España no tiene ___.', a:'letra', alt:['letras'], d:'trompetas'},
-  {c:'mundo', q:'Las pelotas de golf tienen hoyuelos para ___.', a:'volar más lejos', alt:['ir mas lejos','llegar mas lejos','volar mas','volar mejor','mas distancia','llegar mas lejos'], d:'pesar menos'},
-  {c:'mundo', q:'Parte de la tecnología del WiFi la crearon científicos que buscaban ___.', a:'agujeros negros', alt:['agujero negro','agujeros negros pequeños'], d:'extraterrestres'},
-  {c:'mundo', q:'El primer videojuego jugado en el espacio fue ___.', a:'Tetris', d:'Pac-Man'},
+  // ---- Navidad ----
+  {c:'navidad', q:'El villancico “Noche de paz” se compuso y se cantó por primera vez en ___.', a:'Austria', alt:['oberndorf','salzburgo'], d:'Alemania'},
+  {c:'navidad', q:'En Japón, una tradición navideña muy popular es cenar ___.', a:'pollo de KFC', alt:['kfc','pollo frito','pollo','pollo frito de kfc','kentucky','pollo kentucky'], d:'sushi'},
+  {c:'navidad', q:'En Noruega, en Nochebuena la gente esconde las ___ para que las brujas no se las roben.', a:'escobas', alt:['escoba','escobas de la casa'], d:'llaves'},
+  {c:'navidad', q:'En Cataluña, una figura tradicional del pesebre es un señor que está ___.', a:'haciendo popó', alt:['cagando','haciendo caca','defecando','haciendo del dos','haciendo popo','haciendo sus necesidades','el caganer','caganer'], d:'durmiendo la siesta'},
+  {c:'navidad', q:'En Caracas, Venezuela, hay gente que va a la misa de madrugada en diciembre montada en ___.', a:'patines', alt:['patin','patinando','rollers'], d:'burro'},
+  {c:'navidad', q:'En Ucrania es tradición decorar el árbol de Navidad con ___.', a:'telarañas', alt:['telaraña','arañas','araña','arañitas','telarañas de adorno'], d:'cáscaras de huevo'},
+  {c:'navidad', q:'El reno Rudolph fue inventado en 1939 para un folleto publicitario de una ___.', a:'tienda por departamentos', alt:['tienda','almacen','almacenes','tiendas','montgomery ward','cadena de tiendas','tienda departamental','almacen de cadena','almacen por departamentos'], d:'fábrica de galletas'},
+  {c:'navidad', q:'La imagen de Papá Noel gordo y vestido de rojo se hizo famosa en todo el mundo gracias a los anuncios de ___.', a:'Coca-Cola', alt:['coca cola','cocacola','coca'], d:'Pepsi'},
+  {c:'navidad', q:'La primera canción tocada en el espacio, en 1965, fue ___.', a:'Jingle Bells', alt:['jingle bell','navidad navidad','cascabel','cascabeles'], d:'Noche de paz'},
+  {c:'navidad', q:'En Islandia, en lugar de un solo Papá Noel hay ___ duendes traviesos que traen regalos.', a:'13', alt:['trece'], d:'12'},
+  {c:'navidad', q:'En Islandia, la leyenda dice que un ___ gigante se come a quien no estrena ropa en Navidad.', a:'gato', alt:['gato negro','felino','gatito','gato gigante'], d:'oso polar'},
+  {c:'navidad', q:'En Austria y Alemania, el compañero malvado de San Nicolás que asusta a los niños se llama ___.', a:'Krampus', alt:['el krampus','krampus'], d:'el Coco'},
+  {c:'navidad', q:'En Filipinas, la temporada navideña empieza oficialmente en ___.', a:'septiembre', alt:['1 de septiembre'], d:'noviembre'},
+  {c:'navidad', q:'En una canción navideña australiana, el trineo de Papá Noel lo jalan seis ___.', a:'canguros', alt:['canguro','canguros blancos'], d:'koalas'},
+  {c:'navidad', q:'Después de las fiestas, el árbol de Navidad del Rockefeller Center de Nueva York se convierte en ___.', a:'madera para construir casas', alt:['casas','madera','viviendas','madera para casas','tablas','vigas','madera para viviendas','casas para gente pobre'], d:'papel higiénico'},
+  {c:'navidad', q:'En Polonia, en la cena de Nochebuena se deja un ___ vacío en la mesa para un visitante inesperado.', a:'puesto', alt:['plato','lugar','silla','asiento','puesto en la mesa','plato vacio','cubierto'], d:'zapato'},
+  {c:'navidad', q:'En México, las nueve noches antes de Navidad se celebran las ___.', a:'posadas', alt:['posada','las posadas'], d:'piñatadas'},
+  {c:'navidad', q:'En Suecia, un gigantesco ___ de paja navideño ha sido quemado por vándalos decenas de veces.', a:'chivo', alt:['cabra','macho cabrio','cabro','chivo de gavle','cabrito'], d:'reno'},
+  {c:'navidad', q:'La película “Mi pobre angelito” (Home Alone) transcurre en las afueras de ___.', a:'Chicago', alt:['winnetka'], d:'Boston'},
+  {c:'navidad', q:'Según el cuento, el corazón del Grinch era ___ tallas más pequeño de lo normal.', a:'dos', alt:['2'], d:'tres'},
+  {c:'navidad', q:'San Nicolás, el santo que inspiró a Papá Noel, fue obispo en lo que hoy es ___.', a:'Turquía', alt:['turquia','myra','mira','anatolia','asia menor'], d:'Finlandia'},
+  {c:'navidad', q:'Según los finlandeses, Papá Noel vive en ___, cerca del Círculo Polar Ártico.', a:'Laponia', alt:['rovaniemi','korvatunturi','la laponia'], d:'Groenlandia'},
+  {c:'navidad', q:'La flor de Pascua, la planta roja típica de Navidad, es originaria de ___.', a:'México', alt:['mexico','centroamerica'], d:'Holanda'},
+  {c:'navidad', q:'La canción “Feliz Navidad” (“Feliz Navidad, próspero año y felicidad”) la compuso ___.', a:'José Feliciano', alt:['feliciano','jose feliciano'], d:'Julio Iglesias'},
+  {c:'navidad', q:'El sencillo más vendido de la historia es “White Christmas”, cantado por ___.', a:'Bing Crosby', alt:['crosby'], d:'Frank Sinatra'},
+  {c:'navidad', q:'En Italia, los regalos del 6 de enero los trae una bruja buena llamada ___.', a:'la Befana', alt:['befana'], d:'Nonna Natalina'},
+  {c:'navidad', q:'En Suecia y Dinamarca se esconde una ___ en el arroz con leche navideño, y quien la encuentra gana un premio.', a:'almendra', alt:['almendra entera','almendras'], d:'aceituna'},
+  {c:'navidad', q:'En Guatemala, cada 7 de diciembre se hace la “Quema del ___” para sacar lo malo de la casa.', a:'Diablo', alt:['diablito','diablo'], d:'Año Viejo'},
+  {c:'navidad', q:'El primer árbol de Navidad con luces eléctricas lo armó en 1882 un socio de ___.', a:'Thomas Edison', alt:['edison','thomas alva edison'], d:'Nikola Tesla'},
+  {c:'navidad', q:'Según una tradición, quien encuentra un ___ de vidrio escondido en el árbol de Navidad recibe un regalo extra.', a:'pepinillo', alt:['pepino','pepinillos'], d:'ratoncito'},
+  {c:'navidad', q:'En Escocia, la Navidad no fue día feriado sino hasta el año ___.', a:'1958', d:'1901'},
+  {c:'navidad', q:'Los calendarios de Adviento empezaron en ___ en el siglo XIX.', a:'Alemania', d:'Suiza'},
+  {c:'navidad', q:'En Venezuela, el plato navideño de masa de maíz envuelto en hoja de plátano se llama ___.', a:'hallaca', alt:['hallacas','ayaca','ayacas'], d:'bollito navideño'},
+  {c:'navidad', q:'En la Nochevieja de España, la tradición es comerse ___ uvas con las campanadas.', a:'12', alt:['doce'], d:'7'},
+  // ---- Comida y bebida ----
+  {c:'comida', q:'La pizza hawaiana se inventó en ___.', a:'Canadá', alt:['canada'], d:'Hawái'},
+  {c:'comida', q:'Técnicamente, el banano es una ___.', a:'baya', alt:['bayas'], d:'verdura'},
+  {c:'comida', q:'La miel puede durar miles de años sin ___.', a:'dañarse', alt:['pudrirse','echarse a perder','vencerse','descomponerse','podrirse','dañarse nunca','danarse'], d:'perder su color'},
+  {c:'comida', q:'Las galletas de la fortuna no son chinas: se popularizaron en ___.', a:'Estados Unidos', alt:['eeuu','usa','ee uu','california','san francisco','norteamerica'], d:'Inglaterra'},
+  {c:'comida', q:'Las zanahorias eran originalmente de color ___.', a:'morado', alt:['morada','moradas','violeta','purpura','morados','lila'], d:'azul'},
+  {c:'comida', q:'El sándwich lleva ese nombre por un ___ inglés que comía sin pararse de la mesa de juego.', a:'conde', alt:['noble','lord','conde de sandwich'], d:'cocinero'},
+  {c:'comida', q:'El chocolate blanco no se considera chocolate de verdad porque no tiene ___.', a:'cacao sólido', alt:['solidos de cacao','pasta de cacao','masa de cacao','cacao','cacao en polvo'], d:'leche'},
+  {c:'comida', q:'El maní (cacahuate) no es una nuez: es una ___.', a:'legumbre', alt:['legumbres','leguminosa','leguminosas','frijol'], d:'semilla de girasol'},
+  {c:'comida', q:'En 1893, la Corte Suprema de Estados Unidos decidió que, legalmente, el tomate es una ___.', a:'verdura', alt:['hortaliza','vegetal','verduras','hortalizas'], d:'fruta'},
+  {c:'comida', q:'El croissant parece francés, pero su antepasado nació en ___.', a:'Austria', alt:['viena'], d:'Bélgica'},
+  {c:'comida', q:'Los nachos los inventó en México un mesero que se llamaba ___.', a:'Ignacio', alt:['nacho','ignacio anaya','nacho anaya'], d:'Ernesto'},
+  {c:'comida', q:'Según la leyenda, el café se descubrió porque un pastor etíope vio que sus ___ se ponían a bailar.', a:'cabras', alt:['cabra','chivos','chivas','cabritas'], d:'camellos'},
+  {c:'comida', q:'Dicen que el alimento más robado del mundo es el ___.', a:'queso', alt:['quesos'], d:'chocolate'},
+  {c:'comida', q:'Las ___ no sienten el picante del ají, por eso se comen las semillas y las riegan por todas partes.', a:'aves', alt:['pajaros','ave','pajaro','pajaritos'], d:'ardillas'},
+  {c:'comida', q:'El pistacho y el marañón son de la misma familia de plantas que el ___.', a:'mango', alt:['mangos'], d:'coco'},
+  {c:'comida', q:'Los M&M’s se crearon para que los soldados comieran chocolate sin que se ___.', a:'derritiera', alt:['derrita','derritieran','derretiera','derritiera en las manos','derrita en la mano','derritiera en la mano'], d:'congelara'},
+  {c:'comida', q:'En italiano, “spaghetti” significa ___.', a:'cuerditas', alt:['cordelitos','cuerdas','cordones','hilos','cuerdita','cordel','pequeñas cuerdas','hilitos','cuerdas pequeñas'], d:'fideos largos'},
+  {c:'comida', q:'Después del agua, la bebida más consumida del mundo es el ___.', a:'té', alt:['te'], d:'café'},
+  {c:'comida', q:'La sandía es más o menos un ___ % agua.', a:'92', alt:['90','91','93','noventa y dos','noventa'], d:'75'},
+  {c:'comida', q:'El queso más caro del mundo se hace con leche de ___.', a:'burra', alt:['burro','asna','burras','burros','burra serbia'], d:'camella'},
+  {c:'comida', q:'El chicle más antiguo que se ha encontrado tiene unos ___ años.', a:'5000', alt:['5 000','cinco mil','5 mil','6000','seis mil'], d:'500'},
+  {c:'comida', q:'La vainilla es el fruto de una ___.', a:'orquídea', alt:['orquidea','orquideas'], d:'palmera'},
+  {c:'comida', q:'La piña tarda unos ___ años en estar lista para cosechar.', a:'dos', alt:['2','año y medio','1 y medio','uno y medio'], d:'cinco'},
+  {c:'comida', q:'La Nutella nació en Italia porque después de la guerra el ___ era muy caro.', a:'chocolate', alt:['cacao'], d:'azúcar'},
+  {c:'comida', q:'El kétchup viene de una salsa asiática hecha originalmente de ___.', a:'pescado', alt:['pescado fermentado','pescado salado','anchoas','peces'], d:'cebolla'},
+  // ---- Deportes ----
+  {c:'deportes', q:'El país que más Mundiales de fútbol masculino ha ganado es ___.', a:'Brasil', d:'Alemania'},
+  {c:'deportes', q:'El primer Mundial de fútbol se jugó en 1930 en ___.', a:'Uruguay', d:'Italia'},
+  {c:'deportes', q:'Los primeros Juegos Olímpicos modernos se hicieron en 1896 en ___.', a:'Atenas', alt:['grecia'], d:'París'},
+  {c:'deportes', q:'Los primeros aros de baloncesto eran ___ de duraznos.', a:'canastas', alt:['cestas','canasta','cesta','canastos','canastas de durazno','cestas de melocoton'], d:'cajas'},
+  {c:'deportes', q:'El partido de tenis más largo de la historia, en Wimbledon 2010, duró más de ___ horas.', a:'11', alt:['once'], d:'7'},
+  {c:'deportes', q:'Los cinco anillos olímpicos representan ___.', a:'los continentes', alt:['continentes','cinco continentes','los cinco continentes','los continentes habitados'], d:'los cinco océanos'},
+  {c:'deportes', q:'El golf es uno de los pocos deportes que se han jugado en ___.', a:'la Luna', alt:['luna'], d:'la Antártida'},
+  {c:'deportes', q:'Las pelotas de tenis se cambiaron de blancas a amarillas para que se vieran mejor en ___.', a:'la televisión', alt:['television','tele','tv','la tele','television a color'], d:'la noche'},
+  {c:'deportes', q:'En 1966 robaron la copa del Mundial en Inglaterra y la encontró ___.', a:'un perro', alt:['perro','perrito','un perrito'], d:'un niño'},
+  {c:'deportes', q:'Antes de pelear, los luchadores de sumo lanzan ___ al ring para purificarlo.', a:'sal', alt:['sal de mar'], d:'arroz'},
+  {c:'deportes', q:'El deporte nacional de verano de Canadá es el ___.', a:'lacrosse', alt:['lacros'], d:'béisbol'},
+  {c:'deportes', q:'El récord mundial de Usain Bolt en los 100 metros es de ___ segundos.', a:'9,58', alt:['9.58','958'], d:'9,72'},
+  {c:'deportes', q:'Michael Phelps ganó ___ medallas de oro olímpicas.', a:'23', alt:['veintitres'], d:'18'},
+  {c:'deportes', q:'El deporte nacional de Bután es el ___.', a:'tiro con arco', alt:['arqueria','arco','arco y flecha','tiro al arco'], d:'polo en yak'},
+  {c:'deportes', q:'Un maratón mide 42 kilómetros y ___ metros.', a:'195', alt:['ciento noventa y cinco'], d:'500'},
+  {c:'deportes', q:'El campeonato mundial de cargar a la esposa se celebra cada año en ___.', a:'Finlandia', d:'Irlanda'},
+  {c:'deportes', q:'El premio del campeonato de cargar a la esposa es el peso de la esposa en ___.', a:'cerveza', alt:['cervezas'], d:'queso'},
+  {c:'deportes', q:'El balón de fútbol clásico tiene 12 pentágonos y 20 ___.', a:'hexágonos', alt:['hexagonos','hexagono'], d:'triángulos'},
+  {c:'deportes', q:'El Tour de Francia en bicicleta dura unas ___ semanas.', a:'tres', alt:['3'], d:'seis'},
+  {c:'deportes', q:'En Estados Unidos al balón de fútbol americano le dicen “piel de ___”.', a:'cerdo', alt:['puerco','cochino','chancho','marrano'], d:'vaca'},
+  {c:'deportes', q:'En los Juegos Olímpicos de 1900 hubo una prueba de ___ con animales vivos.', a:'tiro', alt:['tiro a palomas','tiro al pichon','tiro de palomas','disparo','tiro al blanco'], d:'carrera de avestruces'},
+  // ---- Cine, series y música ----
+  {c:'cine', q:'Los Simpson son amarillos para que la gente, al cambiar de canal, ___.', a:'los notara', alt:['los viera','los reconociera','se fijara','se detuviera','les prestara atencion','los notaran','se fijara en ellos'], d:'pensara en el sol'},
+  {c:'cine', q:'En Star Wars, Darth Vader nunca dice “Luke, yo soy tu padre”, sino “No, ___ soy tu padre”.', a:'yo', d:'Luke'},
+  {c:'cine', q:'El primer video que pasó MTV fue “Video Killed the ___ Star”.', a:'Radio', d:'Movie'},
+  {c:'cine', q:'Freddie Mercury, el cantante de Queen, nació en ___.', a:'Zanzíbar', alt:['zanzibar','tanzania','africa'], d:'la India'},
+  {c:'cine', q:'Los Beatles eran de la ciudad de ___.', a:'Liverpool', d:'Manchester'},
+  {c:'cine', q:'“Despacito” fue el primer video de YouTube en llegar a ___ millones de vistas.', a:'3000', alt:['3 000','tres mil','3 mil','tres mil millones','3 billones','tres billones'], d:'500'},
+  {c:'cine', q:'Mickey Mouse fue el primer personaje animado en tener ___ en el Paseo de la Fama de Hollywood.', a:'una estrella', alt:['estrella'], d:'su propia calle'},
+  {c:'cine', q:'Buzz Lightyear, de Toy Story, se llama así por el astronauta ___.', a:'Buzz Aldrin', alt:['aldrin'], d:'Neil Armstrong'},
+  {c:'cine', q:'El zumbido de los sables de luz de Star Wars se hizo mezclando el sonido de un ___ viejo.', a:'proyector', alt:['proyector de cine','televisor','television','tele','televisor viejo'], d:'secador de pelo'},
+  {c:'cine', q:'La canción “Macarena” es del dúo español ___.', a:'Los del Río', alt:['los del rio','del rio'], d:'Los del Mar'},
+  {c:'cine', q:'Mozart compuso su primera pieza musical a los ___ años.', a:'cinco', alt:['5'], d:'doce'},
+  {c:'cine', q:'Beethoven compuso algunas de sus obras más famosas estando ___.', a:'sordo', alt:['casi sordo','sordo total','sin oir','completamente sordo'], d:'ciego'},
+  {c:'cine', q:'A J. K. Rowling se le ocurrió Harry Potter mientras viajaba en ___.', a:'tren', alt:['un tren'], d:'avión'},
+  {c:'cine', q:'La película más taquillera de la historia (sin contar la inflación) es ___.', a:'Avatar', d:'Titanic'},
+  {c:'cine', q:'Bob Esponja vive en una ___ debajo del mar.', a:'piña', alt:['pina'], d:'concha'},
+  {c:'cine', q:'“El Rey León” está inspirado en la obra de Shakespeare ___.', a:'Hamlet', d:'Macbeth'},
+  {c:'cine', q:'En “Volver al futuro”, el DeLorean necesita ___ gigavatios para viajar en el tiempo.', a:'1,21', alt:['1.21','121','uno punto veintiuno','uno coma veintiuno'], d:'88'},
+  {c:'cine', q:'Michael Jackson patentó unos zapatos especiales para poder ___ en el escenario.', a:'inclinarse hacia adelante', alt:['inclinarse','inclinarse sin caerse','inclinarse sin caer','inclinarse mucho','inclinarse hacia delante'], d:'caminar hacia atrás'},
+  {c:'cine', q:'El primer largometraje animado de Disney fue ___.', a:'Blancanieves', alt:['blanca nieves','blancanieves y los siete enanos'], d:'Pinocho'},
+  {c:'cine', q:'En casi todas las películas de Pixar aparece escondido el camión de ___.', a:'Pizza Planet', alt:['pizza','pizzas'], d:'helados'},
+  {c:'cine', q:'El grupo ABBA se llama así por ___.', a:'las iniciales de sus integrantes', alt:['sus integrantes','sus nombres','los nombres','los integrantes','sus miembros','las iniciales','iniciales de sus nombres','las iniciales de sus nombres'], d:'un pueblo sueco'},
+  {c:'cine', q:'En la película “Titanic”, Jack gana su boleto al barco jugando ___.', a:'póker', alt:['poker','cartas','naipes'], d:'dados'},
+  // ---- Ciencia y espacio ----
+  {c:'ciencia', q:'La luz del Sol tarda unos ___ minutos en llegar a la Tierra.', a:'ocho', alt:['8'], d:'dos'},
+  {c:'ciencia', q:'El hueso más pequeño del cuerpo humano está en ___.', a:'el oído', alt:['oido','oreja','la oreja'], d:'el dedo meñique'},
+  {c:'ciencia', q:'En el espacio, los astronautas pueden crecer unos ___ centímetros.', a:'cinco', alt:['5','3','tres','4','cuatro'], d:'veinte'},
+  {c:'ciencia', q:'Marte se ve rojo porque su suelo tiene mucho ___.', a:'óxido de hierro', alt:['oxido','hierro','herrumbre','hierro oxidado','oxido ferrico','metal oxidado'], d:'cobre'},
+  {c:'ciencia', q:'El planeta que gira prácticamente acostado de lado es ___.', a:'Urano', d:'Neptuno'},
+  {c:'ciencia', q:'Los diamantes están hechos del mismo elemento que ___ de los lápices.', a:'el grafito', alt:['grafito','carbono','la mina','mina','el carbono'], d:'el plomo'},
+  {c:'ciencia', q:'Los científicos creen que en Saturno y Júpiter puede llover ___.', a:'diamantes', alt:['diamante'], d:'hielo'},
+  {c:'ciencia', q:'A veces el agua caliente se congela más rápido que la fría: se llama efecto ___.', a:'Mpemba', d:'Kelvin'},
+  {c:'ciencia', q:'El corazón humano late unas ___ veces al día.', a:'100 000', alt:['100000','cien mil','100 mil'], d:'10 000'},
+  {c:'ciencia', q:'El cuerpo humano adulto tiene ___ huesos.', a:'206', alt:['doscientos seis'], d:'212'},
+  {c:'ciencia', q:'El olor a lluvia sobre la tierra seca se llama ___.', a:'petricor', alt:['petrichor'], d:'humedol'},
+  {c:'ciencia', q:'Las huellas de los astronautas en la Luna pueden durar millones de años porque allá no hay ___.', a:'viento', alt:['aire','atmosfera','erosion','lluvia','clima'], d:'gravedad'},
+  {c:'ciencia', q:'El único metal que es líquido a temperatura ambiente es el ___.', a:'mercurio', d:'estaño'},
+  {c:'ciencia', q:'Las uñas de las manos crecen más rápido que las de ___.', a:'los pies', alt:['pies','pie'], d:'los bebés'},
+  {c:'ciencia', q:'Un año en Neptuno dura unos ___ años de la Tierra.', a:'165', d:'84'},
+  {c:'ciencia', q:'Plutón dejó de ser planeta en el año ___.', a:'2006', d:'2011'},
+  {c:'ciencia', q:'El cerebro humano usa más o menos la misma energía que un bombillo de ___ vatios.', a:'20', alt:['veinte','15','25','12'], d:'100'},
+  {c:'ciencia', q:'La Estación Espacial Internacional le da la vuelta a la Tierra cada ___ minutos.', a:'90', alt:['noventa','92','93','91','hora y media'], d:'300'},
+  {c:'ciencia', q:'La montaña más alta del sistema solar, el Monte Olimpo, está en ___.', a:'Marte', d:'Venus'},
+  {c:'ciencia', q:'Es casi imposible ___ con los ojos abiertos.', a:'estornudar', alt:['estornudo'], d:'bostezar'},
+  {c:'ciencia', q:'Los astronautas en la Luna dijeron que el polvo lunar huele a ___.', a:'pólvora', alt:['polvora','polvora quemada','fuegos artificiales'], d:'queso'},
+  // ---- Países y geografía ----
+  {c:'paises', q:'El país con más husos horarios del mundo, contando sus territorios, es ___.', a:'Francia', d:'Rusia'},
+  {c:'paises', q:'Australia es más ancha que ___.', a:'la Luna', alt:['luna'], d:'la Antártida'},
+  {c:'paises', q:'Canadá tiene más ___ que todo el resto del mundo junto.', a:'lagos', alt:['lago'], d:'osos'},
+  {c:'paises', q:'El país más pequeño del mundo es ___.', a:'el Vaticano', alt:['vaticano','ciudad del vaticano'], d:'Mónaco'},
+  {c:'paises', q:'La capital de Australia es ___.', a:'Canberra', d:'Sídney'},
+  {c:'paises', q:'En el estrecho de Bering, Rusia y Estados Unidos están separados por apenas ___ kilómetros.', a:'cuatro', alt:['4','3','tres','cinco','5'], d:'80'},
+  {c:'paises', q:'En Bolivia hay un salar tan grande y plano que se usa para calibrar ___.', a:'satélites', alt:['satelites','satelite','gps'], d:'relojes'},
+  {c:'paises', q:'El desierto más grande del mundo es ___.', a:'la Antártida', alt:['antartida','antartica','antartico','el antartico'], d:'el Sahara'},
+  {c:'paises', q:'La única bandera nacional que no es rectangular es la de ___.', a:'Nepal', d:'Bután'},
+  {c:'paises', q:'En Irlanda no hay ___ nativas.', a:'serpientes', alt:['culebras','serpiente','viboras','vibora'], d:'ardillas'},
+  {c:'paises', q:'Mongolia tiene más ___ que personas.', a:'caballos', alt:['caballo','ovejas','cabras'], d:'camellos'},
+  {c:'paises', q:'Estambul tiene la particularidad de estar en dos ___.', a:'continentes', alt:['continente','europa y asia'], d:'países'},
+  {c:'paises', q:'El punto más profundo del océano está en la fosa de las ___.', a:'Marianas', alt:['marianas'], d:'Aleutianas'},
+  {c:'paises', q:'Nueva Zelanda fue en 1893 el primer país en dar el voto a ___.', a:'las mujeres', alt:['mujeres','mujer'], d:'las ovejas'},
+  {c:'paises', q:'En Finlandia hay más ___ que carros.', a:'saunas', alt:['sauna'], d:'renos'},
+  {c:'paises', q:'Bután mide el éxito del país con la Felicidad Nacional ___.', a:'Bruta', d:'Total'},
+  {c:'paises', q:'El desierto no polar más seco del mundo es el de ___.', a:'Atacama', d:'Gobi'},
+  {c:'paises', q:'Liechtenstein y Uzbekistán son los únicos países doblemente sin ___.', a:'salida al mar', alt:['mar','costa','acceso al mar','playa','salida al oceano'], d:'ejército'},
+  {c:'paises', q:'Rusia le vendió Alaska a Estados Unidos en 1867 por unos ___ millones de dólares.', a:'7', alt:['7.2','7,2','siete','72'], d:'50'},
+  {c:'paises', q:'El río más caudaloso del mundo es el ___.', a:'Amazonas', d:'Nilo'},
+  {c:'paises', q:'Hay un pueblo en Noruega que se llama ___.', a:'Hell', alt:['infierno'], d:'Heaven'},
+  {c:'paises', q:'El país con más islas del mundo es ___.', a:'Suecia', d:'Indonesia'},
   // ---- Animales ----
   {c:'animales', q:'Los wombats hacen popó con forma de ___.', a:'cubo', alt:['cubos','cuadrado','cuadrados','dado','dados','cubitos','cuadritos'], d:'estrella'},
   {c:'animales', q:'Los pulpos tienen ___ corazones.', a:'tres', alt:['3'], d:'ocho'},
   {c:'animales', q:'Las nutrias marinas duermen ___ para no separarse.', a:'tomadas de la mano', alt:['de la mano','agarradas de la mano','cogidas de la mano','tomados de la mano','dandose la mano','agarradas','agarrados de la mano'], d:'abrazadas a una roca'},
   {c:'animales', q:'Los flamencos son rosados por culpa de ___.', a:'lo que comen', alt:['su comida','la comida','su dieta','la dieta','los camarones','camarones','algas','las algas','su alimentacion','la alimentacion'], d:'el sol'},
   {c:'animales', q:'Los koalas pueden dormir hasta ___ horas al día.', a:'22', alt:['veintidos','20','veinte','21','veintiuno'], d:'14'},
-  {c:'animales', q:'Las jirafas tienen el mismo número de vértebras en el cuello que ___.', a:'los humanos', alt:['humanos','las personas','nosotros','un humano','el ser humano','los seres humanos','las personas','un raton','los ratones'], d:'las serpientes'},
+  {c:'animales', q:'Las jirafas tienen el mismo número de vértebras en el cuello que ___.', a:'los humanos', alt:['humanos','las personas','nosotros','un humano','el ser humano','los seres humanos','un raton','los ratones'], d:'las serpientes'},
   {c:'animales', q:'Los tiburones existen desde antes que ___.', a:'los árboles', alt:['arboles','arbol'], d:'los océanos'},
   {c:'animales', q:'Los delfines duermen con ___.', a:'un ojo abierto', alt:['un ojo','medio cerebro','la mitad del cerebro','medio cerebro despierto','un ojo cerrado','medio cerebro dormido'], d:'la boca abierta'},
   {c:'animales', q:'Los hipopótamos sudan un líquido rojizo que les sirve de ___.', a:'protector solar', alt:['bloqueador','bloqueador solar','filtro solar','protector','bloqueador natural'], d:'perfume'},
@@ -137,6 +273,14 @@ const PREGUNTAS = [
   {c:'animales', q:'Las abejas son capaces de reconocer ___.', a:'caras humanas', alt:['rostros humanos','caras','rostros','personas','caras de personas'], d:'su reflejo'},
   {c:'animales', q:'El animal con la mordida más fuerte jamás medida es el ___.', a:'cocodrilo', alt:['cocodrilo de agua salada','cocodrilo marino'], d:'tiburón blanco'},
   {c:'animales', q:'En 1963, Francia mandó al espacio a una ___ llamada Félicette.', a:'gata', alt:['gato'], d:'perra'},
+  {c:'animales', q:'Algunos pingüinos le regalan ___ a su pareja para conquistarla.', a:'una piedra', alt:['piedra','piedrita','una piedrita','roca','guijarro','piedras'], d:'un pescado'},
+  {c:'animales', q:'Las estrellas de mar no tienen ___.', a:'cerebro', alt:['sangre','corazon'], d:'boca'},
+  {c:'animales', q:'El colibrí es el único pájaro que puede volar hacia ___.', a:'atrás', alt:['atras','hacia atras','reversa','en reversa'], d:'arriba sin aletear'},
+  {c:'animales', q:'Los gatos no pueden sentir el sabor ___.', a:'dulce', alt:['de lo dulce','azucar','del azucar'], d:'salado'},
+  {c:'animales', q:'Las ratas se ríen cuando les hacen ___.', a:'cosquillas', alt:['cosquilla'], d:'caras chistosas'},
+  {c:'animales', q:'El ornitorrinco brilla de color ___ bajo la luz ultravioleta.', a:'verde azulado', alt:['verde','azul verdoso','azul','turquesa','cian','azul verde'], d:'rojo'},
+  {c:'animales', q:'Las vacas tienen mejores amigas y se ___ cuando las separan.', a:'estresan', alt:['estresan mucho','ponen tristes','deprimen','entristecen','ponen nerviosas','angustian','ponen ansiosas'], d:'ponen bravas'},
+  {c:'animales', q:'Bostezar es contagioso entre humanos y también entre humanos y ___.', a:'perros', alt:['perro','chimpances','chimpance'], d:'peces'},
   // ---- Historia e inventos ----
   {c:'historia', q:'Cleopatra vivió más cerca de la llegada del hombre a la Luna que de la construcción de ___.', a:'la Gran Pirámide', alt:['las piramides','piramides','gran piramide','piramide de guiza','la gran piramide de guiza','piramide de keops','piramides de egipto','la piramide'], d:'el Coliseo romano'},
   {c:'historia', q:'Una vez, Napoleón fue atacado por cientos de ___ durante una cacería.', a:'conejos', alt:['conejo'], d:'patos'},
@@ -149,16 +293,48 @@ const PREGUNTAS = [
   {c:'historia', q:'El primer producto vendido escaneando un código de barras fue un paquete de ___.', a:'chicles', alt:['chicle','goma de mascar'], d:'cigarrillos'},
   {c:'historia', q:'La palabra “robot” viene del checo y significa ___.', a:'trabajo forzado', alt:['trabajo','esclavo','trabajo obligatorio','servidumbre','trabajador forzado','esclavitud'], d:'hombre de metal'},
   {c:'historia', q:'El Monopoly se inventó originalmente para enseñar que los monopolios son ___.', a:'malos', alt:['dañinos','injustos','perjudiciales','peligrosos','un problema','malos para la sociedad','malas'], d:'divertidos'},
-  // ---- Comida ----
-  {c:'comida', q:'La pizza hawaiana se inventó en ___.', a:'Canadá', d:'Hawái'},
-  {c:'comida', q:'Técnicamente, el banano es una ___.', a:'baya', alt:['bayas'], d:'verdura'},
-  {c:'comida', q:'La miel puede durar miles de años sin ___.', a:'dañarse', alt:['pudrirse','echarse a perder','vencerse','descomponerse','podrirse','dañarse nunca','danarse'], d:'perder su color'},
-  {c:'comida', q:'Las galletas de la fortuna no son chinas: se popularizaron en ___.', a:'Estados Unidos', alt:['eeuu','usa','ee uu','california','san francisco','gringolandia','norteamerica'], d:'Inglaterra'},
-  {c:'comida', q:'Las zanahorias eran originalmente de color ___.', a:'morado', alt:['morada','moradas','violeta','purpura','morados','lila'], d:'azul'},
-  {c:'comida', q:'El sándwich lleva ese nombre por un ___ inglés que comía sin pararse de la mesa de juego.', a:'conde', alt:['noble','lord','conde de sandwich'], d:'cocinero'},
-  {c:'comida', q:'El ajiaco santafereño lleva tres tipos de ___.', a:'papa', alt:['papas'], d:'pollo'},
-  {c:'comida', q:'En Santander se comen como pasabocas las hormigas ___.', a:'culonas', alt:['culona','hormigas culonas'], d:'dulces'},
-  // ---- Colombia ----
+  {c:'historia', q:'La guerra más corta de la historia, entre Inglaterra y Zanzíbar, duró unos ___ minutos.', a:'40', alt:['38','45','treinta y ocho','cuarenta','39','37','menos de una hora'], d:'5'},
+  {c:'historia', q:'Los vikingos casi seguro nunca usaron cascos con ___.', a:'cuernos', alt:['cuerno','astas'], d:'plumas'},
+  {c:'historia', q:'Antes de los despertadores, en Inglaterra pagaban a personas para despertar a otros golpeando ___.', a:'las ventanas', alt:['ventanas','ventana','los vidrios','vidrios'], d:'ollas en la calle'},
+  {c:'historia', q:'La Estatua de la Libertad fue un regalo de ___ a Estados Unidos.', a:'Francia', d:'Inglaterra'},
+  {c:'historia', q:'Cuando la construyeron, la Estatua de la Libertad era de color ___.', a:'cobre', alt:['cafe','marron','color cobre','dorado','bronce','cobrizo','anaranjado','naranja','rojizo'], d:'blanco'},
+  {c:'historia', q:'Los primeros cepillos de dientes con cerdas usaban pelo de ___.', a:'cerdo', alt:['jabali','puerco','cerdos','chancho','marrano'], d:'caballo'},
+  {c:'historia', q:'Los primeros emojis los diseñó Shigetaka Kurita en 1999 en ___.', a:'Japón', alt:['japon'], d:'Corea del Sur'},
+  {c:'historia', q:'Abraham Lincoln está en el Salón de la Fama de ___.', a:'la lucha libre', alt:['lucha libre','lucha','wrestling'], d:'la oratoria'},
+  {c:'historia', q:'A Albert Einstein le ofrecieron ser presidente de ___.', a:'Israel', d:'Suiza'},
+  {c:'historia', q:'El limpiaparabrisas de los carros lo inventó en 1903 ___.', a:'una mujer', alt:['mujer','una señora','mary anderson'], d:'un piloto de carreras'},
+  {c:'historia', q:'En la antigua Roma, la orina se usaba para ___.', a:'lavar la ropa', alt:['lavar','blanquear dientes','lavarse los dientes','blanquear la ropa','limpiar','lavar ropa','blanquear los dientes'], d:'regar las plantas'},
+  // ---- Mundo raro ----
+  {c:'mundo', q:'En Escocia, el animal nacional es el ___.', a:'unicornio', d:'dragón'},
+  {c:'mundo', q:'La Torre Eiffel puede crecer hasta 15 centímetros en verano por culpa del ___.', a:'calor', alt:['sol','calor del verano'], d:'viento'},
+  {c:'mundo', q:'En Japón hay una isla llena de ___ que los turistas visitan para alimentarlos.', a:'conejos', alt:['conejo','conejitos'], d:'tortugas'},
+  {c:'mundo', q:'En Japón existe un hotel donde la recepción la atienden ___.', a:'robots dinosaurio', alt:['robots','robot','dinosaurios','dinosaurios robot','robot dinosaurio','dinosaurios robots'], d:'payasos'},
+  {c:'mundo', q:'En Suiza es ilegal tener un solo ___, porque se sienten solos.', a:'cuy', alt:['cuyo','cuyes','cobayo','cobaya','conejillo de indias','cuyos'], d:'hámster'},
+  {c:'mundo', q:'El país con más pirámides del mundo no es Egipto, sino ___.', a:'Sudán', alt:['sudan'], d:'México'},
+  {c:'mundo', q:'En Venus, un día dura más que un ___.', a:'año', alt:['año en venus','año venusiano'], d:'mes'},
+  {c:'mundo', q:'Un rayo es unas ___ veces más caliente que la superficie del Sol.', a:'cinco', alt:['5'], d:'cien'},
+  {c:'mundo', q:'La Mona Lisa no tiene ___.', a:'cejas', alt:['ceja','pestañas','cejas ni pestañas'], d:'sonrisa'},
+  {c:'mundo', q:'El nombre Google viene de “googol”: un 1 seguido de ___ ceros.', a:'cien', alt:['100'], d:'mil'},
+  {c:'mundo', q:'El himno nacional de España no tiene ___.', a:'letra', alt:['letras'], d:'trompetas'},
+  {c:'mundo', q:'Las pelotas de golf tienen hoyuelos para ___.', a:'volar más lejos', alt:['ir mas lejos','llegar mas lejos','volar mas','volar mejor','mas distancia'], d:'pesar menos'},
+  {c:'mundo', q:'Parte de la tecnología del WiFi la crearon científicos que buscaban ___.', a:'agujeros negros', alt:['agujero negro','agujeros negros pequeños'], d:'extraterrestres'},
+  {c:'mundo', q:'El primer videojuego jugado en el espacio fue ___.', a:'Tetris', d:'Pac-Man'},
+  {c:'mundo', q:'En Corea del Sur hay gente que cree que dormir con un ___ encendido puede matarte.', a:'ventilador', alt:['abanico'], d:'televisor'},
+  {c:'mundo', q:'En Finlandia se celebra un campeonato mundial de tocar ___ de aire.', a:'guitarra', alt:['guitarras','guitarra electrica'], d:'piano'},
+  {c:'mundo', q:'En Inglaterra hay una carrera en la que la gente se lanza colina abajo persiguiendo ___.', a:'un queso', alt:['queso','rueda de queso','una rueda de queso','queso redondo'], d:'un barril'},
+  {c:'mundo', q:'Cada año, el presidente de Estados Unidos “perdona la vida” a un ___ en Acción de Gracias.', a:'pavo', alt:['pavos','guajolote','chompipe','pisco'], d:'cerdo'},
+  {c:'mundo', q:'En Tailandia hacen cada año un banquete gigante solo para ___.', a:'monos', alt:['mono','los monos','micos','changos'], d:'elefantes'},
+  {c:'mundo', q:'Una persona promedio pasa unos ___ años de su vida durmiendo.', a:'26', alt:['25','veintiseis','27','24','un tercio','veinticinco'], d:'10'},
+  {c:'mundo', q:'Los seres humanos son los únicos animales que se ___ de vergüenza.', a:'sonrojan', alt:['ponen rojos','ruborizan','enrojecen','ponen colorados','sonrojan'], d:'esconden'},
+  {c:'mundo', q:'En el Reino Unido, los cisnes sin marcar del río Támesis son legalmente propiedad del ___.', a:'rey', alt:['la reina','reina','monarca','la corona','corona','rey carlos'], d:'alcalde de Londres'},
+  {c:'mundo', q:'En Francia es legal casarse con una persona ___.', a:'muerta', alt:['fallecida','difunta','muerto','fallecido','difunto'], d:'imaginaria'},
+  {c:'mundo', q:'En Dinamarca, si cumples 25 años sin pareja, tus amigos te lanzan ___.', a:'canela', alt:['canela en polvo'], d:'arroz'},
+  {c:'mundo', q:'Un estudio encontró que las vacas dan más leche cuando escuchan música ___.', a:'lenta', alt:['tranquila','relajante','clasica','suave','calmada'], d:'de reguetón'},
+  {c:'mundo', q:'La “caja negra” de los aviones en realidad es de color ___.', a:'naranja', alt:['anaranjado','naranja brillante','anaranjada'], d:'rojo'},
+  {c:'mundo', q:'En Japón hay un festival donde luchadores de sumo intentan hacer ___ a bebés.', a:'llorar', alt:['que lloren','llorar a los bebes'], d:'reír'},
+  {c:'mundo', q:'En Bolivia, en el Día de las Ñatitas, la gente le pone sombreros y gafas a ___.', a:'calaveras', alt:['craneos','calaveras humanas','craneos humanos','calavera','craneo'], d:'sus mascotas'},
+  {c:'mundo', q:'En Australia hay un festival de carreras de ___ en un río seco, con botes sin fondo que la gente carga corriendo.', a:'botes', alt:['barcos','lanchas','bote','barco'], d:'camellos'},
+  // ---- Colombia (opcional) ----
   {c:'colombia', q:'Colombia es el país con más especies de ___ en el mundo.', a:'aves', alt:['ave','pajaros','pajaro','orquideas','mariposas'], d:'serpientes'},
   {c:'colombia', q:'A Caño Cristales lo llaman “el río de los ___ colores”.', a:'cinco', alt:['5'], d:'siete'},
   {c:'colombia', q:'Bucaramanga es conocida como la Ciudad de los ___.', a:'Parques', alt:['parque'], d:'Puentes'},
@@ -167,10 +343,13 @@ const PREGUNTAS = [
   {c:'colombia', q:'El nombre completo de Shakira es Shakira Isabel ___ Ripoll.', a:'Mebarak', d:'Haddad'},
   {c:'colombia', q:'La mula de Juan Valdez se llama ___.', a:'Conchita', d:'Pancha'},
   {c:'colombia', q:'La Catedral de Sal de Zipaquirá está construida dentro de una ___.', a:'mina de sal', alt:['mina','mina de sal subterranea'], d:'montaña de cristal'},
-  {c:'colombia', q:'La UNESCO declaró al Carnaval de Barranquilla ___.', a:'Patrimonio de la Humanidad', alt:['patrimonio','patrimonio inmaterial','patrimonio oral e inmaterial de la humanidad','patrimonio cultural','patrimonio de la humanidad','obra maestra del patrimonio oral e inmaterial de la humanidad','patrimonio cultural de la humanidad'], d:'el carnaval más largo del mundo'}
+  {c:'colombia', q:'La UNESCO declaró al Carnaval de Barranquilla ___.', a:'Patrimonio de la Humanidad', alt:['patrimonio','patrimonio inmaterial','patrimonio oral e inmaterial de la humanidad','patrimonio cultural','patrimonio de la humanidad','obra maestra del patrimonio oral e inmaterial de la humanidad','patrimonio cultural de la humanidad'], d:'el carnaval más largo del mundo'},
+  {c:'colombia', q:'El ajiaco santafereño lleva tres tipos de ___.', a:'papa', alt:['papas'], d:'pollo'},
+  {c:'colombia', q:'En Santander se comen como pasabocas las hormigas ___.', a:'culonas', alt:['culona','hormigas culonas'], d:'dulces'}
 ];
 
-const CATS = {mundo:'🌍 Mundo raro', animales:'🐙 Animales', historia:'📜 Historia e inventos', comida:'🍕 Comida', colombia:'🇨🇴 Colombia'};
+const CATS = {navidad:'🎄 Navidad', comida:'🍕 Comida y bebida', deportes:'⚽ Deportes', cine:'🎬 Cine y música', ciencia:'🔬 Ciencia y espacio', paises:'🌍 Países', animales:'🐙 Animales', historia:'📜 Historia e inventos', mundo:'🤪 Mundo raro', colombia:'🇨🇴 Colombia'};
+const CATS_OFF = ['colombia'];
 const COLORS = ['#ff5d8f','#4cc9f0','#ffd23f','#3ddc97','#c77dff','#ff9f1c','#2ec4b6','#f15bb5'];
 const LETTERS = 'ABCDEFGHIJKLMN';
 const VOTE_TIME = 30;
@@ -199,11 +378,12 @@ const cleanText = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
 let pid = 0;
 const S = {
   mode: null, phase: 'setup',
-  cfg: { rounds: 7, write: 60, cats: new Set(Object.keys(CATS)) },
+  cfg: { rounds: 7, write: 60, cats: new Set(Object.keys(CATS).filter(k => !CATS_OFF.includes(k))) },
   players: [], deck: [], total: 0, round: 0, q: null,
   lies: {}, votes: {}, options: [], deadline: 0,
   code: '', peer: null, peerReady: false, netError: '',
-  local: null, reveal: null, localNames: ['', '', '', '']
+  local: null, reveal: null, localNames: ['', '', '', ''],
+  grupo: 1, ganadores: loadGanadores(), confirmBorrarGanadores: false
 };
 const P = id => S.players.find(p => p.id === id);
 const isFinal = () => S.round >= S.total;
@@ -244,13 +424,15 @@ function startTimer(sec, cb) {
 function stopTimer() { clearInterval(timerInt); timerInt = null; onTimeout = null; }
 
 /* ----------------- Preguntas usadas (para no repetir) ----------------- */
-function getUsed() { try { return JSON.parse(localStorage.getItem('mentiroso_usadas') || '[]'); } catch (e) { return []; } }
-function markUsed(i) { try { const u = getUsed(); if (!u.includes(i)) { u.push(i); localStorage.setItem('mentiroso_usadas', JSON.stringify(u)); } } catch (e) {} }
+function loadGanadores() { try { return JSON.parse(localStorage.getItem('mentiroso_ganadores') || '[]'); } catch (e) { return []; } }
+function saveGanadores() { try { localStorage.setItem('mentiroso_ganadores', JSON.stringify(S.ganadores)); } catch (e) {} }
+function getUsed() { try { return JSON.parse(localStorage.getItem('mentiroso_usadas_v2') || '[]'); } catch (e) { return []; } }
+function markUsed(i) { try { const u = getUsed(); if (!u.includes(i)) { u.push(i); localStorage.setItem('mentiroso_usadas_v2', JSON.stringify(u)); } } catch (e) {} }
 function buildDeck() {
   const pool = PREGUNTAS.map((q, i) => ({ ...q, i })).filter(q => S.cfg.cats.has(q.c));
   const used = getUsed();
   let fresh = pool.filter(q => !used.includes(q.i));
-  if (fresh.length < S.cfg.rounds) { try { localStorage.removeItem('mentiroso_usadas'); } catch (e) {} fresh = pool; }
+  if (fresh.length < S.cfg.rounds) { try { localStorage.removeItem('mentiroso_usadas_v2'); } catch (e) {} fresh = pool; }
   return shuffle(fresh);
 }
 
@@ -276,11 +458,21 @@ function onData(conn, d) {
   if (!d || typeof d !== 'object') return;
   if (d.t === 'join') {
     const name = cleanText(d.name).slice(0, 14) || 'Jugador';
-    let p = S.players.find(x => plain(x.name) === plain(name));
+    const cid = typeof d.cid === 'string' ? d.cid.slice(0, 40) : '';
+    let p = cid ? S.players.find(x => x.cid === cid) : null;
     if (!p) {
-      if (S.players.length >= 8) { try { conn.send({ v: 'error', msg: 'La sala está llena (máximo 8 jugadores).' }); } catch (e) {} return; }
-      p = { id: 'p' + (++pid), name, score: 0, delta: 0, color: COLORS[S.players.length % COLORS.length] };
-      S.players.push(p); SFX.join();
+      const byName = S.players.find(x => plain(x.name) === plain(name));
+      if (byName && byName.connected) {
+        try { conn.send({ v: 'error', msg: `Ya hay alguien con el nombre "${byName.name}" en la sala. Escribe otro nombre (por ejemplo con tu apellido).` }); } catch (e) {}
+        return;
+      }
+      if (byName) {
+        p = byName; p.cid = cid;
+      } else {
+        if (S.players.length >= 8) { try { conn.send({ v: 'error', msg: 'La sala está llena (máximo 8 jugadores).' }); } catch (e) {} return; }
+        p = { id: 'p' + (++pid), name, score: 0, delta: 0, color: COLORS[S.players.length % COLORS.length], cid };
+        S.players.push(p); SFX.join();
+      }
     }
     if (p.conn && p.conn !== conn) { const old = p.conn; p.conn = null; try { old.close(); } catch (e) {} }
     p.conn = conn; p.connected = true; conn._pid = p.id;
@@ -331,6 +523,27 @@ function sendView(p) {
 }
 const broadcast = () => S.players.forEach(sendView);
 const activePlayers = () => S.mode === 'phones' ? S.players.filter(p => p.connected) : S.players;
+
+/* ----------------- Siguiente grupo (misma sala) ----------------- */
+function endGroup() {
+  const sorted = [...S.players].sort((a, b) => b.score - a.score);
+  if (sorted.length) {
+    const top = sorted[0].score;
+    const winners = sorted.filter(p => p.score === top);
+    S.ganadores.push({ grupo: S.grupo, nombres: winners.map(w => w.name), puntos: top });
+    saveGanadores();
+  }
+  S.players.forEach(p => {
+    if (p.conn) {
+      try { p.conn.send({ v: 'error', msg: '¡Gracias por jugar! Tu grupo terminó.' }); } catch (e) {}
+      try { p.conn.close(); } catch (e) {}
+    }
+  });
+  S.players = [];
+  S.grupo++;
+  S.phase = 'lobby';
+  render();
+}
 
 /* ----------------- Lógica del juego ----------------- */
 function startGame() {
@@ -450,8 +663,7 @@ function render() {
 }
 
 function renderSetup() {
-  const peerOk = typeof Peer !== 'undefined';
-  if (!peerOk && S.mode === 'phones') S.mode = null;
+  const offline = navigator.onLine === false;
   const seg = (k, vals, suf = '') => `<div class="row seg" data-k="${k}">${vals.map(v => `<button data-v="${v}" class="${S.cfg[k] === v ? 'on' : ''}">${v}${suf}</button>`).join('')}</div>`;
   app.innerHTML = `
   <div class="screen center">
@@ -460,16 +672,23 @@ function renderSetup() {
     <div class="panel">
       <h3>¿Cómo van a jugar?</h3>
       <div class="row">
-        <button class="opt ${S.mode === 'phones' ? 'on' : ''}" data-mode="phones" ${peerOk ? '' : 'disabled'}>📱 Con celulares<small>Cada quien escribe y vota desde su celular. Necesita internet.</small></button>
+        <button class="opt ${S.mode === 'phones' ? 'on' : ''}" data-mode="phones">📱 Con celulares<small>Cada quien escribe y vota desde su celular. Necesita internet.</small></button>
         <button class="opt ${S.mode === 'local' ? 'on' : ''}" data-mode="local">💻 Un solo computador<small>Se pasan el computador por turnos. Funciona sin internet.</small></button>
       </div>
-      ${peerOk ? '' : '<p class="warn">No hay conexión a internet, así que solo está disponible el modo de un computador.</p>'}
+      ${offline ? '<p class="warn">No se detectó conexión a internet. El modo con celulares podría no funcionar hasta que vuelva la señal.</p>' : ''}
       <h3>Rondas</h3>${seg('rounds', [5, 7, 10])}
       ${S.mode === 'phones' ? `<h3>Tiempo para escribir la mentira</h3>${seg('write', [45, 60, 90], ' s')}` : ''}
-      <h3>Categorías</h3>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Categorías</h3>
+        <div class="row">
+          <button class="ghost" id="catsAll" style="padding:4px 14px;font-size:14px">Todas</button>
+          <button class="ghost" id="catsNone" style="padding:4px 14px;font-size:14px">Ninguna</button>
+        </div>
+      </div>
       <div class="row wrap">${Object.entries(CATS).map(([k, v]) => `<button class="chip ${S.cfg.cats.has(k) ? 'on' : ''}" data-cat="${k}">${v}</button>`).join('')}</div>
+      <p style="font-size:16px;opacity:.7;text-align:center">${PREGUNTAS.filter(q => S.cfg.cats.has(q.c)).length} preguntas disponibles</p>
       <details class="howto"><summary><b>¿Cómo se juega?</b></summary>
-        <p>1. La TV muestra un dato curioso con un espacio en blanco.<br>
+        <p>1. La pantalla del anfitrión muestra un dato curioso con un espacio en blanco.<br>
         2. Cada uno escribe una respuesta <b>falsa</b> pero creíble.<br>
         3. Aparecen todas las respuestas mezcladas con la verdadera, y cada uno vota cuál cree que es la real.<br>
         4. <b>+1000</b> si encuentras la verdad · <b>+500</b> por cada persona que cae con tu mentira.<br>
@@ -481,6 +700,8 @@ function renderSetup() {
   app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; renderSetup(); });
   app.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { S.cfg[g.dataset.k] = +b.dataset.v; renderSetup(); }));
   app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const k = b.dataset.cat; S.cfg.cats.has(k) ? S.cfg.cats.delete(k) : S.cfg.cats.add(k); renderSetup(); });
+  $('#catsAll').onclick = () => { S.cfg.cats = new Set(Object.keys(CATS)); renderSetup(); };
+  $('#catsNone').onclick = () => { S.cfg.cats = new Set(); renderSetup(); };
   $('#go').onclick = () => {
     S.phase = 'lobby';
     if (S.mode === 'phones' && !S.peer) startPhones();
@@ -490,22 +711,34 @@ function renderSetup() {
 
 function renderLobby() {
   if (S.mode === 'local') return renderLocalLobby();
-  let url = null;
-  if (location.protocol.startsWith('http')) url = location.href.replace(/[^\/]*([?#].*)?$/, '') + 'mentiroso-celular.html?sala=' + S.code;
+  const base = location.protocol.startsWith('http') ? location.href.replace(/[^\/]*([?#].*)?$/, '') + 'mentiroso-celular.html' : null;
+  const url = base ? base + '?sala=' + S.code : null;
+  const urlDisplay = base ? base.replace(/^https?:\/\//, '') : 'mentiroso-celular.html';
   let qr = '';
   if (url && typeof qrcode !== 'undefined' && S.peerReady) {
     try { const q = qrcode(0, 'M'); q.addData(url); q.make(); qr = `<div class="qr">${q.createSvgTag(6, 0)}</div>`; } catch (e) {}
   }
   const status = S.netError ? `<p class="warn">Problema de conexión (${esc(S.netError)}). Revisa el internet y recarga la página.</p>`
     : S.peerReady ? '' : '<p class="hint">Abriendo la sala…</p>';
+  const ganadoresPanel = S.ganadores.length ? `
+    <div class="panel" style="margin-top:12px;max-width:640px">
+      <h3>🏆 Ganadores</h3>
+      ${S.ganadores.map(g => `<p class="hint">Grupo ${g.grupo}: ${esc(g.nombres.join(' y '))} (${g.puntos})</p>`).join('')}
+      <div class="row" style="justify-content:center">
+        ${S.confirmBorrarGanadores
+          ? `<button class="ghost" id="confirmClear" style="padding:4px 14px;font-size:14px;border-color:#ff5d8f">¿Seguro?</button><button class="ghost" id="cancelClear" style="padding:4px 14px;font-size:14px">Cancelar</button>`
+          : `<button class="ghost" id="clearGanadores" style="padding:4px 14px;font-size:14px">Borrar ganadores</button>`}
+      </div>
+    </div>` : '';
   app.innerHTML = `
   <div class="screen center">
     <div class="logo" style="font-size:clamp(36px,5vw,70px)">EL <span>MENTIROSO</span></div>
+    <p class="sub">Grupo ${S.grupo}</p>
     <div class="lobby">
       <div>
         <p class="sub">Código de la sala</p>
         <div class="code">${S.peerReady ? S.code : '····'}</div>
-        <p class="hint" style="max-width:640px">Abran <b>mentiroso-celular.html</b> en el celular y escriban este código${qr ? ' (o escaneen el QR)' : ''}.</p>
+        <p class="hint" style="max-width:640px">${qr ? 'Escaneen el QR con el celular o entren a' : 'Entren a'} <b style="font-family:monospace;font-size:1.15em;opacity:1;word-break:break-all">${esc(urlDisplay)}</b> ${qr ? '' : 'en el celular '}y escriban este código.</p>
       </div>
       ${qr}
     </div>
@@ -515,9 +748,16 @@ function renderLobby() {
       <button class="ghost" id="back">◀ Menú</button>
       <button class="big" id="start" ${S.players.filter(p => p.connected).length >= 2 ? '' : 'disabled'}>¡Empezar! (${S.players.length})</button>
     </div>
+    ${ganadoresPanel}
   </div>`;
   $('#start').onclick = startGame;
   $('#back').onclick = () => { S.phase = 'setup'; render(); };
+  const clearBtn = $('#clearGanadores');
+  if (clearBtn) clearBtn.onclick = () => { S.confirmBorrarGanadores = true; renderLobby(); };
+  const confirmBtn = $('#confirmClear');
+  if (confirmBtn) confirmBtn.onclick = () => { S.ganadores = []; saveGanadores(); S.confirmBorrarGanadores = false; renderLobby(); };
+  const cancelBtn = $('#cancelClear');
+  if (cancelBtn) cancelBtn.onclick = () => { S.confirmBorrarGanadores = false; renderLobby(); };
 }
 
 function renderLocalLobby() {
@@ -531,7 +771,7 @@ function renderLocalLobby() {
         ${S.localNames.length < 8 ? '<button class="ghost" id="add">+ Agregar</button>' : ''}
         ${S.localNames.length > 2 ? '<button class="ghost" id="rem">− Quitar</button>' : ''}
       </div>
-      <p class="howto">💡 Si la laptop está duplicada en la TV, lo que escriben se ve en las dos pantallas. Cuando sea el turno de alguien, los demás no deben mirar.</p>
+      <p class="howto">💡 Si compartes pantalla, lo que escriben se ve en todas. Cuando sea el turno de alguien, los demás no deben mirar.</p>
       <div class="row" style="justify-content:center">
         <button class="ghost" id="back">◀ Menú</button>
         <button class="big" id="start">¡Empezar!</button>
@@ -705,10 +945,16 @@ function renderFinal() {
     <div class="logo"><span>${winners.map(w => esc(w.name)).join(' y ')}</span></div>
     <div class="podium">${pod.map(p => { const r = sorted.indexOf(p); return `<div class="pod">${esc(p.name)}<span style="opacity:.8">${p.score}</span><div class="blk" style="height:${h[r]};background:${p.color}">${r + 1}</div></div>`; }).join('')}</div>
     ${sorted.length > 3 ? `<p class="hint">${sorted.slice(3).map(p => `#${rankOf(p)} ${esc(p.name)} (${p.score})`).join(' · ')}</p>` : ''}
-    <div class="row"><button class="ghost" id="menu">Menú</button><button class="big" id="again">Jugar otra vez 🔁</button></div>
+    <div class="row">
+      <button class="ghost" id="menu">Menú</button>
+      <button class="big" id="again">Jugar otra vez 🔁</button>
+      ${S.mode === 'phones' ? '<button class="big" id="nextGroup">Siguiente grupo 👥</button>' : ''}
+    </div>
   </div>`;
   $('#again').onclick = startGame;
   $('#menu').onclick = () => { S.phase = S.mode === 'phones' ? 'lobby' : 'setup'; render(); broadcast(); };
+  const nextGroup = $('#nextGroup');
+  if (nextGroup) nextGroup.onclick = endGroup;
 }
 
 document.addEventListener('keydown', e => {
