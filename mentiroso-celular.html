@@ -59,6 +59,25 @@
 <body>
 <div id="app"></div>
 <script>
+// URL de credenciales TURN del panel de Metered (app el-mentiroso), para que los celulares
+// puedan conectarse entre redes distintas (ej. datos móviles vs. wifi de la casa).
+const TURN_URL = 'https://el-mentiroso.metered.live/api/v1/turn/credentials?apiKey=7c1c9c8dac8387c7ecbf34ed81c8dfc4e85b';
+let _iceServers = null;
+async function getIceServers() {
+  if (_iceServers) return _iceServers;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch(TURN_URL, { signal: ctrl.signal });
+    clearTimeout(t);
+    const data = await res.json();
+    _iceServers = [{ urls: 'stun:stun.l.google.com:19302' }, ...data];
+  } catch (e) {
+    _iceServers = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+  }
+  return _iceServers;
+}
+
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qHTML = q => esc(q).replace('___', '<span class="blank">______</span>');
@@ -95,7 +114,7 @@ function showJoin(err) {
       <label for="code">Código de la sala (en la pantalla del anfitrión)</label>
       <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(c)}">
       <label for="name">Tu nombre</label>
-      <input id="name" maxlength="14" autocomplete="off" value="${esc(n)}" placeholder="Ej: Engel">
+      <input id="name" maxlength="14" autocomplete="off" value="${esc(n)}" placeholder="Tu nombre">
       <p class="err" id="err">${esc(err || '')}</p>
       <button class="btn" id="join">Entrar 🤥</button>
     </div>`;
@@ -109,7 +128,7 @@ function showJoin(err) {
     keepAwake();
     status('Conectando con la sala ' + code + '…');
     clearTimeout(joinT);
-    joinT = setTimeout(() => { if (!joined) { cleanup(); showJoin('No se pudo conectar. Revisa el código y que tengan internet.'); } }, 15000);
+    joinT = setTimeout(() => { if (!joined) { cleanup(); showJoin('No se pudo conectar. Revisa el código y que tengan internet.'); } }, 25000);
     connect();
   };
   document.getElementById('join').onclick = go;
@@ -131,9 +150,10 @@ function cleanup() {
   try { peer && peer.destroy(); } catch (e) {}
   conn = null; peer = null;
 }
-function connect() {
+async function connect() {
   if (!peer || peer.destroyed) {
-    peer = new Peer();
+    const iceServers = await getIceServers();
+    peer = new Peer({ config: { iceServers } });
     peer.on('open', openConn);
     peer.on('error', onPeerErr);
     peer.on('disconnected', () => { setTimeout(() => { try { if (peer && !peer.destroyed) peer.reconnect(); } catch (e) {} }, 1500); });
