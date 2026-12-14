@@ -234,7 +234,7 @@ function renderView(err) {
       break;
     case 'write': {
       app.innerHTML = `${head()}
-        <div style="display:flex;justify-content:space-between;align-items:center"><span class="sub">Ronda ${v.round}/${v.total}</span>${v.final ? '<span class="final">⭐ RONDA FINAL x2</span>' : ''}<span class="timer" id="timer"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="sub">${v.tiebreak ? '⚔️ DESEMPATE' : 'Ronda ' + v.round + '/' + v.total}</span>${v.final ? '<span class="final">⭐ RONDA FINAL x2</span>' : ''}<span class="timer" id="timer"></span></div>
         <div class="card">
           <p class="q">${qHTML(v.q)}</p>
           <label for="lie">Escribe una respuesta FALSA que parezca real</label>
@@ -294,6 +294,9 @@ function renderView(err) {
       break;
     case 'reveal':
       app.innerHTML = `${head()}<div class="center"><div class="emoji">👀</div><p class="big">¡Mira la pantalla!</p><p class="sub">Vamos a ver quién mintió…</p></div>`;
+      break;
+    case 'tiebreak':
+      app.innerHTML = `${head()}<div class="center"><div class="emoji">⚔️</div><p class="big">Ronda de desempate entre ${esc(v.names.join(' y '))}</p><p class="sub">Mira la pantalla.</p></div>`;
       break;
     case 'scores':
       app.innerHTML = `${head()}<div class="center"><div class="emoji">${v.rank === 1 ? '🥇' : v.rank === 2 ? '🥈' : v.rank === 3 ? '🥉' : '🎯'}</div>

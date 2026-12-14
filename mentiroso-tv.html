@@ -39,6 +39,7 @@
   .big:active{transform:translateY(4px);box-shadow:0 2px 0 #b8901a}
   .ghost{background:transparent;border:2px solid var(--line);border-radius:999px;padding:8px 20px;font-size:18px;font-weight:700}
   .warn{color:#ffb4b4;font-size:17px}
+  .warn.yellow{color:var(--yellow)}
   .top{display:flex;justify-content:space-between;align-items:center;font-size:clamp(18px,2vw,28px);font-weight:700;opacity:.9}
   .badge{background:var(--pink);padding:4px 18px;border-radius:999px;font-weight:800;animation:pulse 1.2s infinite}
   @keyframes pulse{50%{transform:scale(1.07)}}
@@ -63,22 +64,26 @@
   .ans{background:#fff;color:#2a0f55;border-radius:20px;padding:18px 24px;font-size:clamp(22px,2.7vw,44px);font-weight:800;display:flex;gap:16px;align-items:center;text-transform:uppercase;animation:pop .35s both}
   .ans b{background:#2a0f55;color:var(--yellow);border-radius:12px;min-width:1.6em;text-align:center}
   @keyframes pop{from{transform:scale(.6);opacity:0}}
-  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1500px;width:100%;margin:0 auto;flex:1;align-content:center}
-  .rcard{background:#fff;color:#2a0f55;border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:4px solid transparent;animation:pop .4s both}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-auto-rows:1fr;gap:20px;max-width:1500px;width:100%;margin:auto}
+  .rcard{background:#fff;color:#2a0f55;border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;border:4px solid transparent;animation:pop .4s both}
   .rcard.truth{border-color:var(--green);box-shadow:0 0 0 5px rgba(61,220,151,.2)}
   .rcard .rtext{font-size:clamp(20px,2.2vw,32px);font-weight:800;text-transform:uppercase}
-  .rtag{font-size:clamp(14px,1.4vw,19px);font-weight:800;padding:4px 16px;border-radius:999px}
+  .rtag{font-size:clamp(14px,1.4vw,19px);font-weight:800;padding:4px 16px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .rtag.truth{background:rgba(61,220,151,.15);color:var(--green)}
   .rtag.lie{background:rgba(255,77,94,.15);color:var(--red)}
   .rtag.house{background:rgba(76,201,240,.15);color:var(--blue)}
-  .rvoters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:32px;align-items:center}
+  .rvoters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
   .vp{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.08);border-radius:999px;padding:4px 12px 4px 4px;font-size:15px;font-weight:700}
   .vp.none{background:none;opacity:.5;font-weight:600;padding:4px}
-  .rpts{font-weight:800;font-size:clamp(14px,1.5vw,19px);opacity:.85}
   .scores{width:min(1100px,100%);margin:0 auto;display:flex;flex-direction:column;gap:12px}
-  .srow{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;background:rgba(0,0,0,.25);border-radius:18px;padding:10px 20px;font-size:clamp(22px,2.6vw,40px);font-weight:800;animation:pop .4s both}
+  .srow{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;background:rgba(0,0,0,.25);border-radius:18px;padding:10px 20px;font-size:clamp(22px,2.6vw,40px);font-weight:800;animation:pop .4s both;transition:transform .8s ease,box-shadow .3s}
+  .srow.riser{box-shadow:0 0 0 3px var(--yellow),0 0 22px rgba(255,210,63,.55)}
   .srow .bar{height:16px;border-radius:999px;margin-top:4px;transition:width 1s}
-  .delta{color:var(--green);font-size:.7em;margin-left:10px}
+  .delta{color:var(--green);font-size:.7em;margin-left:10px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+  .delta.zero{color:rgba(255,255,255,.4)}
+  .delta.show{opacity:1;transform:translateY(0)}
+  .srank .arrow{color:var(--yellow);margin-left:4px;font-weight:900}
+  #next.pending{opacity:.55}
   .podium{display:flex;align-items:flex-end;justify-content:center;gap:2vw;margin-top:2vh}
   .pod{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-size:clamp(20px,2.4vw,36px)}
   .pod .blk{width:clamp(120px,14vw,220px);border-radius:18px 18px 0 0;display:grid;place-items:center;font-size:clamp(40px,5vw,80px);color:#2a0f55}
@@ -389,12 +394,12 @@ const cleanText = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
 let pid = 0;
 const S = {
   phase: 'setup',
-  cfg: { rounds: 7, write: 60, cats: new Set(Object.keys(CATS).filter(k => !CATS_OFF.includes(k))) },
+  cfg: { rounds: 7, write: 60, trampa: true, cats: new Set(Object.keys(CATS).filter(k => !CATS_OFF.includes(k))) },
   players: [], deck: [], total: 0, round: 0, q: null,
   lies: {}, votes: {}, options: [], deadline: 0,
   code: '', peer: null, peerReady: false, netError: '',
-  reveal: null,
-  grupo: 1, ganadores: loadGanadores(), confirmBorrarGanadores: false
+  reveal: null, desempate: null, desempateN: 0, scoresNext: 'round',
+  grupo: 1, ganadores: loadGanadores(), confirmBorrarGanadores: false, confirmReiniciarUsadas: false
 };
 const P = id => S.players.find(p => p.id === id);
 const isFinal = () => S.round >= S.total;
@@ -417,7 +422,8 @@ const SFX = {
   lie: () => { tone(220, .35, 'sawtooth', .1); tone(150, .45, 'sawtooth', .1, .18); },
   truth: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .25, 'triangle', .15, i * .12)),
   start: () => [392, 523, 659].forEach((f, i) => tone(f, .2, 'triangle', .15, i * .13)),
-  house: () => { tone(500, .15, 'square', .06); tone(400, .2, 'square', .06, .15); }
+  house: () => { tone(500, .15, 'square', .06); tone(400, .2, 'square', .06, .15); },
+  up: () => { tone(784, .12, 'triangle', .15); tone(1046, .16, 'triangle', .15, .08); }
 };
 
 /* ----------------- Temporizador ----------------- */
@@ -437,13 +443,13 @@ function stopTimer() { clearInterval(timerInt); timerInt = null; onTimeout = nul
 /* ----------------- Preguntas usadas (para no repetir) ----------------- */
 function loadGanadores() { try { return JSON.parse(localStorage.getItem('mentiroso_ganadores') || '[]'); } catch (e) { return []; } }
 function saveGanadores() { try { localStorage.setItem('mentiroso_ganadores', JSON.stringify(S.ganadores)); } catch (e) {} }
-function getUsed() { try { return JSON.parse(localStorage.getItem('mentiroso_usadas_v2') || '[]'); } catch (e) { return []; } }
-function markUsed(i) { try { const u = getUsed(); if (!u.includes(i)) { u.push(i); localStorage.setItem('mentiroso_usadas_v2', JSON.stringify(u)); } } catch (e) {} }
+function getUsed() { try { return JSON.parse(localStorage.getItem('mentiroso_usadas_v3') || '[]'); } catch (e) { return []; } }
+function markUsed(q) { try { const u = getUsed(); if (!u.includes(q)) { u.push(q); localStorage.setItem('mentiroso_usadas_v3', JSON.stringify(u)); } } catch (e) {} }
+function resetUsadas() { try { localStorage.removeItem('mentiroso_usadas_v3'); } catch (e) {} }
 function buildDeck() {
-  const pool = PREGUNTAS.map((q, i) => ({ ...q, i })).filter(q => S.cfg.cats.has(q.c));
+  const pool = PREGUNTAS.filter(q => S.cfg.cats.has(q.c));
   const used = getUsed();
-  let fresh = pool.filter(q => !used.includes(q.i));
-  if (fresh.length < S.cfg.rounds) { try { localStorage.removeItem('mentiroso_usadas_v2'); } catch (e) {} fresh = pool; }
+  const fresh = pool.filter(q => !used.includes(q.q));
   return shuffle(fresh);
 }
 
@@ -509,20 +515,24 @@ function onClose(conn) {
   if (S.phase === 'vote') checkAllVotes();
 }
 function rankOf(p) { return S.players.filter(x => x.score > p.score).length + 1; }
+const tiebreakNames = () => (S.desempate || []).map(id => (P(id) || {}).name).filter(Boolean);
 function viewFor(p) {
   const base = { name: p.name, color: p.color, score: p.score };
   switch (S.phase) {
     case 'lobby': return { ...base, v: 'lobby', count: S.players.length };
+    case 'tiebreak': return { ...base, v: 'tiebreak', names: tiebreakNames() };
     case 'write':
+      if (S.desempate && !S.desempate.includes(p.id)) return { ...base, v: 'tiebreak', names: tiebreakNames() };
       if (S.lies[p.id]) return { ...base, v: 'sent', lie: S.lies[p.id] };
-      return { ...base, v: 'write', q: S.q.q, round: S.round, total: S.total, final: isFinal(), left: left() };
+      return { ...base, v: 'write', q: S.q.q, round: S.round, total: S.total, final: isFinal() && !S.desempate, tiebreak: !!S.desempate, left: left() };
     case 'vote': {
+      if (S.desempate && !S.desempate.includes(p.id)) return { ...base, v: 'tiebreak', names: tiebreakNames() };
       if (S.votes[p.id]) return { ...base, v: 'voted' };
       const options = S.options.map((o, i) => ({ id: o.id, letter: LETTERS[i], text: o.text, own: o.authors.includes(p.id) })).filter(o => !o.own).map(({ own, ...o }) => o);
       return { ...base, v: 'vote', q: S.q.q, options, left: left() };
     }
     case 'reveal': return { ...base, v: 'reveal' };
-    case 'scores': return { ...base, v: 'scores', rank: rankOf(p), n: S.players.length, delta: p.delta, last: isFinal() };
+    case 'scores': return { ...base, v: 'scores', rank: rankOf(p), n: S.players.length, delta: p.delta, last: S.scoresNext === 'final' };
     case 'final': {
       const top = Math.max(...S.players.map(x => x.score));
       return { ...base, v: 'final', rank: rankOf(p), n: S.players.length, winners: S.players.filter(x => x.score === top).map(x => x.name) };
@@ -535,7 +545,10 @@ function sendView(p) {
   try { p.conn.send(viewFor(p)); } catch (e) {}
 }
 const broadcast = () => S.players.forEach(sendView);
-const activePlayers = () => S.players.filter(p => p.connected);
+const activePlayers = () => {
+  const act = S.players.filter(p => p.connected);
+  return S.desempate ? act.filter(p => S.desempate.includes(p.id)) : act;
+};
 
 /* ----------------- Siguiente grupo (misma sala) ----------------- */
 function endGroup() {
@@ -563,18 +576,20 @@ function startGame() {
   S.deck = buildDeck();
   S.total = Math.min(S.cfg.rounds, S.deck.length);
   S.round = 0;
+  S.desempate = null; S.desempateN = 0; S.scoresNext = 'round';
   S.players.forEach(p => { p.score = 0; p.delta = 0; });
   SFX.start();
   startRound();
 }
 function startRound() {
-  S.round++; S.q = S.deck.shift(); markUsed(S.q.i);
+  S.round++; S.q = S.deck.shift(); markUsed(S.q.q);
   S.lies = {}; S.votes = {}; S.options = []; S.phase = 'write';
   startTimer(S.cfg.write, toVote);
   render(); broadcast();
 }
 function submitLie(p, text) {
   if (S.phase !== 'write' || S.lies[p.id]) return null;
+  if (S.desempate && !S.desempate.includes(p.id)) return 'Esta ronda es solo para quienes están en el desempate.';
   text = cleanText(text);
   if (!text) return 'Escribe algo antes de enviar.';
   if (isTruth(text, S.q)) return '¡Esa es la respuesta real! 🤫 Escribe una mentira.';
@@ -594,7 +609,7 @@ function buildOptions() {
     map.get(k).authors.push(id);
   });
   const opts = [...map.values()];
-  if (!map.has(norm(S.q.d))) opts.push({ text: S.q.d, authors: [], kind: 'house' });
+  if ((S.cfg.trampa || S.desempate) && !map.has(norm(S.q.d))) opts.push({ text: S.q.d, authors: [], kind: 'house' });
   opts.push({ text: S.q.a, authors: [], kind: 'truth' });
   shuffle(opts).forEach((o, i) => o.id = 'o' + i);
   S.options = opts;
@@ -607,6 +622,7 @@ function toVote() {
 }
 function submitVote(p, oid) {
   if (S.phase !== 'vote' || S.votes[p.id]) return;
+  if (S.desempate && !S.desempate.includes(p.id)) return;
   const o = S.options.find(x => x.id === oid);
   if (!o || o.authors.includes(p.id)) return;
   S.votes[p.id] = oid; SFX.ding();
@@ -619,7 +635,7 @@ function checkAllVotes() {
 function doReveal() {
   if (S.phase !== 'vote') return;
   stopTimer(); S.phase = 'reveal';
-  const mult = isFinal() ? 2 : 1;
+  const mult = (isFinal() && !S.desempate) ? 2 : 1;
   S.players.forEach(p => p.delta = 0);
   const by = {}; S.options.forEach(o => by[o.id] = []);
   Object.entries(S.votes).forEach(([id, oid]) => by[oid] && by[oid].push(id));
@@ -641,41 +657,72 @@ function doReveal() {
 }
 function toScores() {
   if (S.phase !== 'reveal') return;
+  S.scoresBefore = {}; S.players.forEach(p => { S.scoresBefore[p.id] = p.score; });
   S.players.forEach(p => p.score += p.delta);
-  S.phase = 'scores'; render(); broadcast();
+  S.phase = 'scores';
+  decideNext();
+  render(); broadcast();
+}
+function decideNext() {
+  if (!isFinal() && !S.desempate) { S.scoresNext = 'round'; return; }
+  const pool = S.desempate ? S.players.filter(p => S.desempate.includes(p.id)) : S.players;
+  const top = Math.max(...pool.map(p => p.score));
+  const tied = pool.filter(p => p.score === top);
+  if (tied.length > 1 && S.desempateN < 3) { S.scoresNext = 'tiebreak'; S.nextTied = tied.map(p => p.id); }
+  else { S.scoresNext = 'final'; S.nextTied = null; }
 }
 function afterScores() {
   if (S.phase !== 'scores') return;
-  if (isFinal()) { S.phase = 'final'; SFX.truth(); render(); broadcast(); }
-  else startRound();
+  if (S.scoresNext === 'round') { startRound(); return; }
+  if (S.scoresNext === 'tiebreak') {
+    S.desempateN++; S.desempate = S.nextTied;
+    S.phase = 'tiebreak'; render(); broadcast();
+    return;
+  }
+  S.desempate = null;
+  S.phase = 'final'; SFX.truth(); render(); broadcast();
+}
+function startTiebreakRound() {
+  if (S.phase !== 'tiebreak') return;
+  if (!S.deck.length) S.deck = buildDeck();
+  if (!S.deck.length) S.deck = shuffle(PREGUNTAS.filter(q => S.cfg.cats.has(q.c)));
+  S.q = S.deck.shift(); markUsed(S.q.q);
+  S.lies = {}; S.votes = {}; S.options = []; S.phase = 'write';
+  startTimer(S.cfg.write, toVote);
+  render(); broadcast();
 }
 
 /* ----------------- Pantallas ----------------- */
 const qHTML = q => esc(q).replace('___', '<span class="blank">______</span>');
 const dot = (p, inner = '') => `<span class="dot" style="background:${p.color}">${inner}</span>`;
 const chip = (p, cls = '', inner = '') => `<div class="pl ${cls}">${dot(p, inner)}${esc(p.name)}</div>`;
-const topBar = () => `<div class="top"><span>Ronda ${S.round} de ${S.total}</span>${isFinal() ? '<span class="badge">¡RONDA FINAL! Puntos x2</span>' : ''}<span>Sala ${S.code}</span></div>`;
+const topBar = () => `<div class="top"><span>${S.desempate ? 'Ronda de desempate' : `Ronda ${S.round} de ${S.total}`}</span>${(isFinal() && !S.desempate) ? '<span class="badge">¡RONDA FINAL! Puntos x2</span>' : ''}<span>Sala ${S.code}</span></div>`;
 
 function render() {
-  ({ setup: renderSetup, lobby: renderLobby, write: renderWrite, vote: renderVote, reveal: renderReveal, scores: renderScores, final: renderFinal })[S.phase]();
+  ({ setup: renderSetup, lobby: renderLobby, tiebreak: renderTiebreak, write: renderWrite, vote: renderVote, reveal: renderReveal, scores: renderScores, final: renderFinal })[S.phase]();
 }
+function roster() { return S.desempate ? S.players.filter(p => S.desempate.includes(p.id)) : S.players; }
 function updatePlayers() {
   const el = document.getElementById('players');
   if (!el) return;
   if (S.phase === 'write') {
-    el.innerHTML = S.players.map(p => chip(p, (S.lies[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.lies[p.id] ? '✓' : '')).join('');
+    el.innerHTML = roster().map(p => chip(p, (S.lies[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.lies[p.id] ? '✓' : '')).join('');
   } else if (S.phase === 'vote') {
-    el.innerHTML = S.players.map(p => chip(p, (S.votes[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.votes[p.id] ? '✓' : '')).join('');
+    el.innerHTML = roster().map(p => chip(p, (S.votes[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.votes[p.id] ? '✓' : '')).join('');
   }
 }
 
 function renderSetup() {
   const offline = navigator.onLine === false;
   const seg = (k, vals, suf = '') => `<div class="row seg" data-k="${k}">${vals.map(v => `<button data-v="${v}" class="${S.cfg[k] === v ? 'on' : ''}">${v}${suf}</button>`).join('')}</div>`;
-  const avail = PREGUNTAS.filter(q => S.cfg.cats.has(q.c)).length;
+  const catQuestions = PREGUNTAS.filter(q => S.cfg.cats.has(q.c));
+  const avail = catQuestions.length;
   const maxRounds = Math.max(1, Math.min(30, avail));
   if (S.cfg.rounds > maxRounds) S.cfg.rounds = maxRounds;
   if (S.cfg.rounds < 1) S.cfg.rounds = 1;
+  const used = getUsed();
+  const newAvail = catQuestions.filter(q => !used.includes(q.q)).length;
+  const usedCount = avail - newAvail;
   app.innerHTML = `
   <div class="screen center">
     <div class="logo">EL <span>MENTIROSO</span></div>
@@ -689,6 +736,11 @@ function renderSetup() {
         <button class="ghost" id="roundsPlus" ${S.cfg.rounds >= maxRounds ? 'disabled' : ''}>+</button>
       </div>
       <h3>Tiempo para escribir la mentira</h3>${seg('write', [30, 45, 60, 90], ' s')}
+      <h3>Trampa de la casa</h3>
+      <div class="row seg">
+        <button data-trampa="1" class="${S.cfg.trampa ? 'on' : ''}">Sí</button>
+        <button data-trampa="0" class="${!S.cfg.trampa ? 'on' : ''}">No</button>
+      </div>
       <div class="row" style="justify-content:space-between;align-items:center">
         <h3 style="margin:0">Categorías</h3>
         <div class="row">
@@ -697,18 +749,25 @@ function renderSetup() {
         </div>
       </div>
       <div class="row wrap">${Object.entries(CATS).map(([k, v]) => `<button class="chip ${S.cfg.cats.has(k) ? 'on' : ''}" data-cat="${k}">${v}</button>`).join('')}</div>
-      <p style="font-size:16px;opacity:.7;text-align:center">${avail} preguntas disponibles</p>
+      <p style="font-size:16px;opacity:.7;text-align:center">${newAvail} preguntas nuevas disponibles (${usedCount} ya usadas)</p>
+      <div class="row" style="justify-content:center">
+        ${S.confirmReiniciarUsadas
+          ? `<button class="ghost" id="confirmReiniciar" style="padding:4px 14px;font-size:14px;border-color:#ff5d8f">¿Seguro?</button><button class="ghost" id="cancelReiniciar" style="padding:4px 14px;font-size:14px">Cancelar</button>`
+          : `<button class="ghost" id="reiniciarUsadas" style="padding:4px 14px;font-size:14px">Reiniciar preguntas usadas</button>`}
+      </div>
+      ${newAvail < S.cfg.rounds ? `<p class="warn yellow">Solo quedan ${newAvail} preguntas nuevas en estas categorías. Activa más categorías o reinicia las usadas.</p>` : ''}
       <details class="howto"><summary><b>¿Cómo se juega?</b></summary>
         <p>1. La pantalla del anfitrión muestra un dato curioso con un espacio en blanco.<br>
         2. Cada uno escribe una respuesta <b>falsa</b> pero creíble.<br>
         3. Aparecen todas las respuestas mezcladas con la verdadera, y cada uno vota cuál cree que es la real.<br>
-        4. <b>+10</b> si encuentras la verdad · <b>+5</b> por cada persona que cae con tu mentira.<br>
-        5. Ojo con la “trampa de la casa”: una mentira que mete el juego. La última ronda vale doble.</p>
+        4. <b>+10</b> si encuentras la verdad · <b>+5</b> por cada persona que cae con tu mentira. La última ronda vale doble.<br>
+        ${S.cfg.trampa ? '5. Ojo con la “trampa de la casa”: una mentira que mete el juego.' : ''}</p>
       </details>
       <div style="text-align:center;margin-top:8px"><button class="big" id="go" ${S.cfg.cats.size ? '' : 'disabled'}>Continuar ▶</button></div>
     </div>
   </div>`;
-  app.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { S.cfg[g.dataset.k] = +b.dataset.v; renderSetup(); }));
+  app.querySelectorAll('.seg').forEach(g => { if (!g.dataset.k) return; g.querySelectorAll('button').forEach(b => b.onclick = () => { S.cfg[g.dataset.k] = +b.dataset.v; renderSetup(); }); });
+  app.querySelectorAll('[data-trampa]').forEach(b => b.onclick = () => { S.cfg.trampa = b.dataset.trampa === '1'; renderSetup(); });
   app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const k = b.dataset.cat; S.cfg.cats.has(k) ? S.cfg.cats.delete(k) : S.cfg.cats.add(k); renderSetup(); });
   $('#catsAll').onclick = () => { S.cfg.cats = new Set(Object.keys(CATS)); renderSetup(); };
   $('#catsNone').onclick = () => { S.cfg.cats = new Set(); renderSetup(); };
@@ -720,6 +779,12 @@ function renderSetup() {
     S.cfg.rounds = Math.max(1, Math.min(maxRounds, v));
     renderSetup();
   };
+  const reiniciarBtn = $('#reiniciarUsadas');
+  if (reiniciarBtn) reiniciarBtn.onclick = () => { S.confirmReiniciarUsadas = true; renderSetup(); };
+  const confirmReiniciarBtn = $('#confirmReiniciar');
+  if (confirmReiniciarBtn) confirmReiniciarBtn.onclick = () => { resetUsadas(); S.confirmReiniciarUsadas = false; renderSetup(); };
+  const cancelReiniciarBtn = $('#cancelReiniciar');
+  if (cancelReiniciarBtn) cancelReiniciarBtn.onclick = () => { S.confirmReiniciarUsadas = false; renderSetup(); };
   $('#go').onclick = () => {
     S.phase = 'lobby';
     if (!S.peer) startPhones();
@@ -798,7 +863,7 @@ function renderWrite() {
       <div class="timer" id="timer">${left()}</div>
       <p class="hint">✍️ Escriban en el celular una respuesta <b>falsa</b> que parezca real</p>
     </div>
-    <div class="players" id="players">${S.players.map(p => chip(p, (S.lies[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.lies[p.id] ? '✓' : '')).join('')}</div>
+    <div class="players" id="players">${roster().map(p => chip(p, (S.lies[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.lies[p.id] ? '✓' : '')).join('')}</div>
     <div style="text-align:center"><button class="ghost" id="skip">Saltar tiempo ⏭</button></div>
   </div>`;
   $('#skip').onclick = toVote;
@@ -812,68 +877,153 @@ function renderVote() {
     <div class="grid">${S.options.map((o, i) => `<div class="ans" style="animation-delay:${i * .12}s"><b>${LETTERS[i]}</b>${esc(o.text)}</div>`).join('')}</div>
     <div class="timer" id="timer" style="font-size:clamp(40px,5vw,80px)">${left()}</div>
     <p class="hint">🗳️ Voten desde el celular: ¿cuál es la verdad?</p>
-    <div class="players" id="players">${S.players.map(p => chip(p, (S.votes[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.votes[p.id] ? '✓' : '')).join('')}</div>
+    <div class="players" id="players">${roster().map(p => chip(p, (S.votes[p.id] ? 'done ' : '') + (p.connected ? '' : 'off'), S.votes[p.id] ? '✓' : '')).join('')}</div>
   </div>`;
 }
 
+function renderTiebreak() {
+  const names = S.desempate.map(P).filter(Boolean);
+  app.innerHTML = `
+  <div class="screen center">
+    <div class="logo" style="font-size:clamp(36px,5vw,70px)">⚔️ ¡EMPATE!</div>
+    <p class="sub">Ronda de desempate</p>
+    <div class="players">${names.map(p => chip(p)).join('')}</div>
+    <div style="text-align:center;margin-top:2vh"><button class="big" id="startTiebreak">Empezar desempate</button></div>
+  </div>`;
+  $('#startTiebreak').onclick = startTiebreakRound;
+}
 
-function revealCard(c, i, mult) {
+
+function tagFontSize(text) {
+  const px = Math.max(10, Math.min(19, 300 / Math.max(text.length, 1)));
+  return Math.round(px);
+}
+function revealCard(c, i) {
   const { o, voters } = c;
   const names = voters.map(P).filter(Boolean);
   const votersHTML = names.length
     ? names.map(p => `<span class="vp">${dot(p)}${esc(p.name)}</span>`).join('')
     : '<span class="vp none">Nadie</span>';
-  let tag, pts;
+  let cls, plainText, innerHTML;
   if (o.kind === 'truth') {
-    tag = `<span class="rtag truth">✅ LA VERDAD</span>`;
-    pts = names.length ? `+${o.pts} a cada uno` : 'Nadie la encontró';
+    cls = 'truth'; plainText = '✅ LA VERDAD'; innerHTML = esc(plainText);
   } else if (o.kind === 'house') {
-    tag = `<span class="rtag house">🏠 Trampa de la casa</span>`;
-    pts = 'No da puntos';
+    cls = 'house'; plainText = '🏠 Trampa de la casa'; innerHTML = esc(plainText);
   } else {
     const authors = o.authors.map(P).filter(Boolean);
-    const names2 = authors.map(a => `<span style="color:${a.color}">${esc(a.name)}</span>`).join(' y ');
-    tag = `<span class="rtag lie">🤥 Mentira de ${names2}</span>`;
-    pts = names.length
-      ? `+${5 * mult} × ${names.length} = +${o.pts} para ${authors.map(a => esc(a.name)).join(' y ')}`
-      : 'Nadie cayó';
+    plainText = `🤥 Mentira de ${authors.map(a => a.name).join(' y ')}`;
+    cls = 'lie';
+    innerHTML = `🤥 Mentira de ${authors.map(a => `<span style="color:${a.color}">${esc(a.name)}</span>`).join(' y ')}`;
   }
+  const size = tagFontSize(plainText);
   return `<div class="rcard ${o.kind === 'truth' ? 'truth' : ''}" style="animation-delay:${i * .15}s">
     <div class="rtext">${esc(o.text)}</div>
-    ${tag}
+    <span class="rtag ${cls}" style="font-size:min(clamp(14px,1.4vw,19px), ${size}px)">${innerHTML}</span>
     <div class="rvoters">${votersHTML}</div>
-    <div class="rpts">${pts}</div>
   </div>`;
 }
 function renderReveal() {
-  const mult = isFinal() ? 2 : 1;
   app.innerHTML = `
   <div class="screen">
     ${topBar()}
     <div class="question small">${qHTML(S.q.q)}</div>
-    <div class="rgrid">${S.reveal.map((c, i) => revealCard(c, i, mult)).join('')}</div>
+    <div class="rgrid">${S.reveal.map((c, i) => revealCard(c, i)).join('')}</div>
     <div style="text-align:center"><button class="big" id="toScores">Ver puntajes ▶</button></div>
   </div>`;
   $('#toScores').onclick = toScores;
 }
 
+let scoresTimers = [];
+function clearScoresTimers() { scoresTimers.forEach(clearTimeout); scoresTimers = []; }
+function scoresNextLabel() {
+  return S.scoresNext === 'final' ? 'Ver resultado final 🏆' : S.scoresNext === 'tiebreak' ? 'Ir al desempate ⚔️' : (S.round + 1 >= S.total ? '¡Ronda final! ▶' : 'Siguiente ronda ▶');
+}
 function renderScores() {
-  const sorted = [...S.players].sort((a, b) => b.score - a.score);
-  const max = Math.max(1, ...sorted.map(p => p.score));
+  clearScoresTimers();
+  const before = S.scoresBefore || {};
+  const oldScoreOf = p => before[p.id] !== undefined ? before[p.id] : p.score;
+  const oldRankOf = p => S.players.filter(x => oldScoreOf(x) > oldScoreOf(p)).length + 1;
+  const sortedOld = [...S.players].sort((a, b) => oldScoreOf(b) - oldScoreOf(a));
+  const maxScore = Math.max(1, ...S.players.map(p => p.score));
   app.innerHTML = `
   <div class="screen">
     ${topBar()}
     <div class="logo" style="font-size:clamp(36px,5vw,72px);text-align:center">PUNTAJES</div>
-    <div class="scores">${sorted.map((p, i) => `
-      <div class="srow" style="animation-delay:${i * .1}s">
-        <span>#${rankOf(p)}</span>
-        <div><div style="display:flex;align-items:center;gap:10px">${dot(p)}${esc(p.name)}${p.delta ? `<span class="delta">+${p.delta}</span>` : ''}</div>
-          <div class="bar" style="width:${Math.max(2, p.score / max * 100)}%;background:${p.color}"></div></div>
-        <span>${p.score}</span>
-      </div>`).join('')}</div>
-    <div style="text-align:center"><button class="big" id="next">${isFinal() ? 'Ver resultado final 🏆' : (S.round + 1 >= S.total ? '¡Ronda final! ▶' : 'Siguiente ronda ▶')}</button></div>
+    <div class="scores" id="scoresList">${sortedOld.map((p, i) => {
+      const os = oldScoreOf(p);
+      return `
+      <div class="srow" id="srow-${p.id}" style="animation-delay:${i * .1}s">
+        <span class="srank" id="rank-${p.id}">#${oldRankOf(p)}</span>
+        <div><div style="display:flex;align-items:center;gap:10px">${dot(p)}${esc(p.name)}<span class="delta ${p.delta ? '' : 'zero'}" id="deltaf-${p.id}">+${p.delta}</span></div>
+          <div class="bar" id="bar-${p.id}" style="width:${Math.max(2, os / maxScore * 100)}%;background:${p.color}"></div></div>
+        <span class="sval" id="val-${p.id}">${os}</span>
+      </div>`;
+    }).join('')}</div>
+    <div style="text-align:center"><button class="big pending" id="next">${scoresNextLabel()}</button></div>
   </div>`;
-  $('#next').onclick = afterScores;
+  $('#next').onclick = () => { clearScoresTimers(); afterScores(); };
+  scoresTimers.push(setTimeout(() => scoresCountUp(maxScore), 800));
+}
+function scoresCountUp(maxScore) {
+  if (S.phase !== 'scores') return;
+  const before = S.scoresBefore || {};
+  S.players.forEach(p => { const df = document.getElementById('deltaf-' + p.id); if (df) df.classList.add('show'); });
+  const dur = 1000, start = performance.now();
+  function tick(now) {
+    if (S.phase !== 'scores') return;
+    const t = Math.min(1, (now - start) / dur);
+    const ease = 1 - Math.pow(1 - t, 3);
+    S.players.forEach(p => {
+      const os = before[p.id] !== undefined ? before[p.id] : p.score;
+      const val = Math.round(os + (p.score - os) * ease);
+      const valEl = document.getElementById('val-' + p.id);
+      if (valEl) valEl.textContent = val;
+      const bar = document.getElementById('bar-' + p.id);
+      if (bar) bar.style.width = Math.max(2, val / maxScore * 100) + '%';
+    });
+    if (t < 1) requestAnimationFrame(tick);
+    else scoresTimers.push(setTimeout(scoresReorder, 400));
+  }
+  requestAnimationFrame(tick);
+}
+function scoresReorder() {
+  if (S.phase !== 'scores') return;
+  const list = document.getElementById('scoresList');
+  if (!list) return;
+  const before = S.scoresBefore || {};
+  const oldScoreOf = p => before[p.id] !== undefined ? before[p.id] : p.score;
+  const oldRankOf = p => S.players.filter(x => oldScoreOf(x) > oldScoreOf(p)).length + 1;
+  const rows = {};
+  S.players.forEach(p => { const el = document.getElementById('srow-' + p.id); if (el) rows[p.id] = el; });
+  const first = {};
+  Object.entries(rows).forEach(([id, el]) => { first[id] = el.getBoundingClientRect().top; });
+  const sortedNew = [...S.players].sort((a, b) => b.score - a.score);
+  sortedNew.forEach(p => { if (rows[p.id]) list.appendChild(rows[p.id]); });
+  let anyRiser = false;
+  sortedNew.forEach(p => {
+    const el = rows[p.id]; if (!el) return;
+    const nr = rankOf(p), or = oldRankOf(p);
+    const rankEl = document.getElementById('rank-' + p.id);
+    if (rankEl) rankEl.textContent = '#' + nr;
+    if (nr < or) {
+      anyRiser = true;
+      el.classList.add('riser');
+      if (rankEl) rankEl.insertAdjacentHTML('beforeend', ' <span class="arrow">▲</span>');
+      setTimeout(() => el.classList.remove('riser'), 1500);
+    }
+  });
+  if (anyRiser) SFX.up();
+  Object.entries(rows).forEach(([id, el]) => {
+    const last = el.getBoundingClientRect().top;
+    const diff = first[id] - last;
+    if (diff) {
+      el.style.transition = 'none';
+      el.style.transform = `translateY(${diff}px)`;
+      el.getBoundingClientRect();
+      requestAnimationFrame(() => { el.style.transition = ''; el.style.transform = ''; });
+    }
+  });
+  scoresTimers.push(setTimeout(() => { const btn = document.getElementById('next'); if (btn) btn.classList.remove('pending'); }, 800));
 }
 
 function renderFinal() {
