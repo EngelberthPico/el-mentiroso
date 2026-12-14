@@ -75,9 +75,9 @@
   .rvoters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
   .vp{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.08);border-radius:999px;padding:4px 12px 4px 4px;font-size:15px;font-weight:700}
   .vp.none{background:none;opacity:.5;font-weight:600;padding:4px}
-  .scores{width:min(1100px,100%);margin:0 auto;display:flex;flex-direction:column;gap:12px}
-  .srow{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;background:rgba(0,0,0,.25);border-radius:18px;padding:10px 20px;font-size:clamp(22px,2.6vw,40px);font-weight:800;animation:pop .4s both;transition:transform .8s ease,box-shadow .3s}
-  .srow.riser{box-shadow:0 0 0 3px var(--yellow),0 0 22px rgba(255,210,63,.55)}
+  .scores{width:min(1100px,100%);margin:0 auto;position:relative}
+  .srow{position:absolute;left:0;right:0;display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;background:rgba(0,0,0,.25);border-radius:18px;padding:10px 20px;font-size:clamp(22px,2.6vw,40px);font-weight:800;animation:pop .4s both;transition:top 1.6s cubic-bezier(.22,.8,.25,1),transform .3s,box-shadow .3s;z-index:1}
+  .srow.riser{z-index:10;transform:scale(1.05);box-shadow:0 0 0 3px var(--yellow),0 0 24px rgba(255,210,63,.6),0 16px 28px rgba(0,0,0,.5)}
   .srow .bar{height:16px;border-radius:999px;margin-top:4px;transition:width 1s}
   .delta{color:var(--green);font-size:.7em;margin-left:10px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
   .delta.zero{color:rgba(255,255,255,.4)}
@@ -718,8 +718,7 @@ function renderSetup() {
   const catQuestions = PREGUNTAS.filter(q => S.cfg.cats.has(q.c));
   const avail = catQuestions.length;
   const maxRounds = Math.max(1, Math.min(30, avail));
-  if (S.cfg.rounds > maxRounds) S.cfg.rounds = maxRounds;
-  if (S.cfg.rounds < 1) S.cfg.rounds = 1;
+  const shownRounds = Math.min(S.cfg.rounds, maxRounds);
   const used = getUsed();
   const newAvail = catQuestions.filter(q => !used.includes(q.q)).length;
   const usedCount = avail - newAvail;
@@ -731,9 +730,9 @@ function renderSetup() {
       ${offline ? '<p class="warn">No se detectó conexión a internet. El juego podría no funcionar hasta que vuelva la señal.</p>' : ''}
       <h3>Rondas</h3>
       <div class="row" style="align-items:center;justify-content:center;gap:14px">
-        <button class="ghost" id="roundsMinus" ${S.cfg.rounds <= 1 ? 'disabled' : ''}>−</button>
-        <input type="number" id="roundsInput" min="1" max="${maxRounds}" value="${S.cfg.rounds}" style="width:70px;text-align:center;font-size:24px;font-weight:800;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:#fff;padding:8px">
-        <button class="ghost" id="roundsPlus" ${S.cfg.rounds >= maxRounds ? 'disabled' : ''}>+</button>
+        <button class="ghost" id="roundsMinus" ${shownRounds <= 1 ? 'disabled' : ''}>−</button>
+        <input type="number" id="roundsInput" min="1" max="${maxRounds}" value="${shownRounds}" style="width:70px;text-align:center;font-size:24px;font-weight:800;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:#fff;padding:8px">
+        <button class="ghost" id="roundsPlus" ${shownRounds >= maxRounds ? 'disabled' : ''}>+</button>
       </div>
       <h3>Tiempo para escribir la mentira</h3>${seg('write', [30, 45, 60, 90], ' s')}
       <h3>Trampa de la casa</h3>
@@ -771,12 +770,12 @@ function renderSetup() {
   app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { const k = b.dataset.cat; S.cfg.cats.has(k) ? S.cfg.cats.delete(k) : S.cfg.cats.add(k); renderSetup(); });
   $('#catsAll').onclick = () => { S.cfg.cats = new Set(Object.keys(CATS)); renderSetup(); };
   $('#catsNone').onclick = () => { S.cfg.cats = new Set(); renderSetup(); };
-  $('#roundsMinus').onclick = () => { if (S.cfg.rounds > 1) { S.cfg.rounds--; renderSetup(); } };
-  $('#roundsPlus').onclick = () => { if (S.cfg.rounds < maxRounds) { S.cfg.rounds++; renderSetup(); } };
+  $('#roundsMinus').onclick = () => { if (shownRounds > 1) { S.cfg.rounds = shownRounds - 1; renderSetup(); } };
+  $('#roundsPlus').onclick = () => { if (shownRounds < maxRounds) { S.cfg.rounds = shownRounds + 1; renderSetup(); } };
   $('#roundsInput').onchange = () => {
     let v = parseInt($('#roundsInput').value, 10);
-    if (!Number.isFinite(v)) v = S.cfg.rounds;
-    S.cfg.rounds = Math.max(1, Math.min(maxRounds, v));
+    if (!Number.isFinite(v)) v = shownRounds;
+    S.cfg.rounds = Math.max(1, Math.min(30, v));
     renderSetup();
   };
   const reiniciarBtn = $('#reiniciarUsadas');
@@ -938,6 +937,20 @@ function clearScoresTimers() { scoresTimers.forEach(clearTimeout); scoresTimers 
 function scoresNextLabel() {
   return S.scoresNext === 'final' ? 'Ver resultado final 🏆' : S.scoresNext === 'tiebreak' ? 'Ir al desempate ⚔️' : (S.round + 1 >= S.total ? '¡Ronda final! ▶' : 'Siguiente ronda ▶');
 }
+const SROW_GAP = 14;
+function layoutScoresRows(idsInOrder) {
+  const list = document.getElementById('scoresList');
+  if (!list || !idsInOrder.length) return 0;
+  const firstEl = document.getElementById('srow-' + idsInOrder[0]);
+  if (!firstEl) return 0;
+  const rowH = firstEl.getBoundingClientRect().height;
+  idsInOrder.forEach((id, i) => {
+    const el = document.getElementById('srow-' + id);
+    if (el) el.style.top = (i * (rowH + SROW_GAP)) + 'px';
+  });
+  list.style.height = (idsInOrder.length * (rowH + SROW_GAP) - SROW_GAP) + 'px';
+  return rowH;
+}
 function renderScores() {
   clearScoresTimers();
   const before = S.scoresBefore || {};
@@ -962,6 +975,10 @@ function renderScores() {
     <div style="text-align:center"><button class="big pending" id="next">${scoresNextLabel()}</button></div>
   </div>`;
   $('#next').onclick = () => { clearScoresTimers(); afterScores(); };
+  layoutScoresRows(sortedOld.map(p => p.id));
+  app.querySelectorAll('.srow').forEach(el => {
+    el.addEventListener('animationend', () => { el.style.animation = 'none'; }, { once: true });
+  });
   scoresTimers.push(setTimeout(() => scoresCountUp(maxScore), 800));
 }
 function scoresCountUp(maxScore) {
@@ -993,37 +1010,41 @@ function scoresReorder() {
   const before = S.scoresBefore || {};
   const oldScoreOf = p => before[p.id] !== undefined ? before[p.id] : p.score;
   const oldRankOf = p => S.players.filter(x => oldScoreOf(x) > oldScoreOf(p)).length + 1;
-  const rows = {};
-  S.players.forEach(p => { const el = document.getElementById('srow-' + p.id); if (el) rows[p.id] = el; });
-  const first = {};
-  Object.entries(rows).forEach(([id, el]) => { first[id] = el.getBoundingClientRect().top; });
   const sortedNew = [...S.players].sort((a, b) => b.score - a.score);
-  sortedNew.forEach(p => { if (rows[p.id]) list.appendChild(rows[p.id]); });
-  let anyRiser = false;
-  sortedNew.forEach(p => {
-    const el = rows[p.id]; if (!el) return;
-    const nr = rankOf(p), or = oldRankOf(p);
-    const rankEl = document.getElementById('rank-' + p.id);
-    if (rankEl) rankEl.textContent = '#' + nr;
-    if (nr < or) {
+  const firstEl = document.getElementById('srow-' + sortedNew[0].id);
+  if (!firstEl) return;
+  const rowH = firstEl.getBoundingClientRect().height;
+  let anyRiser = false, riserCount = 0;
+  sortedNew.forEach((p, i) => {
+    const el = document.getElementById('srow-' + p.id);
+    if (!el) return;
+    const or = oldRankOf(p), nr = rankOf(p);
+    const isRiser = nr < or;
+    const applyMove = () => {
+      if (isRiser) el.classList.add('riser');
+      el.style.top = (i * (rowH + SROW_GAP)) + 'px';
+      let settled = false;
+      const settle = () => {
+        if (settled) return;
+        settled = true;
+        const rankEl = document.getElementById('rank-' + p.id);
+        if (rankEl) rankEl.innerHTML = '#' + nr + (isRiser ? ' <span class="arrow">▲</span>' : '');
+        if (isRiser) el.classList.remove('riser');
+      };
+      el.addEventListener('transitionend', e => { if (e.propertyName === 'top') settle(); });
+      scoresTimers.push(setTimeout(settle, 1700));
+    };
+    if (isRiser) {
       anyRiser = true;
-      el.classList.add('riser');
-      if (rankEl) rankEl.insertAdjacentHTML('beforeend', ' <span class="arrow">▲</span>');
-      setTimeout(() => el.classList.remove('riser'), 1500);
+      scoresTimers.push(setTimeout(applyMove, riserCount * 250));
+      riserCount++;
+    } else {
+      applyMove();
     }
   });
   if (anyRiser) SFX.up();
-  Object.entries(rows).forEach(([id, el]) => {
-    const last = el.getBoundingClientRect().top;
-    const diff = first[id] - last;
-    if (diff) {
-      el.style.transition = 'none';
-      el.style.transform = `translateY(${diff}px)`;
-      el.getBoundingClientRect();
-      requestAnimationFrame(() => { el.style.transition = ''; el.style.transform = ''; });
-    }
-  });
-  scoresTimers.push(setTimeout(() => { const btn = document.getElementById('next'); if (btn) btn.classList.remove('pending'); }, 800));
+  const totalDelay = Math.max(0, riserCount - 1) * 250 + 1700;
+  scoresTimers.push(setTimeout(() => { const btn = document.getElementById('next'); if (btn) btn.classList.remove('pending'); }, totalDelay));
 }
 
 function renderFinal() {
