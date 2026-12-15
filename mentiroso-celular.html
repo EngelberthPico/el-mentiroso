@@ -25,6 +25,7 @@
   button{border:none;cursor:pointer;color:inherit}
   #app{position:relative;max-width:520px;margin:0 auto;padding:18px 18px 40px;min-height:100vh;display:flex;flex-direction:column;gap:16px}
   .head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:17px;opacity:.9}
+  .soundbtn{background:rgba(0,0,0,.3);border-radius:50%;width:30px;height:30px;font-size:15px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
   .me{display:flex;align-items:center;gap:8px}
   .dot{width:22px;height:22px;border-radius:50%;display:inline-block}
   .logo{font-size:54px;font-weight:800;line-height:.95;text-align:center;margin-top:6vh;color:var(--yellow)}
@@ -139,6 +140,35 @@ const cid = getCid();
 let peer = null, conn = null, code = '', myName = '', joined = false;
 let view = null, lastWrite = null, draft = '', retryT = null, joinT = null;
 let deadlineAt = 0, timerInt = null, wakeLock = null, reqGen = 0;
+let lastCountdownMelodyAt = null;
+
+/* ----------------- Sonido ----------------- */
+let AC;
+let soundOn = store.get('mentiroso_sonido') !== '0';
+function tone(f, d = .15, type = 'sine', v = .15, when = 0) {
+  if (!soundOn) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(Math.min(v, .08), t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const SFX = {
+  start: () => [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25].forEach((f, i) => tone(f, .28, 'triangle', .08, i * .27))
+};
+function unlockAudio() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    g.gain.value = 0; o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + .01);
+  } catch (e) {}
+}
+document.addEventListener('click', e => {
+  if (AC && AC.state === 'suspended' && e.target.closest('button')) { try { AC.resume(); } catch (err) {} }
+}, true);
 
 function keepAwake() { try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => wakeLock = w).catch(() => {}); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && joined) keepAwake(); });
@@ -166,6 +196,7 @@ function showJoin(err) {
       <button class="btn" id="join">Entrar 🤥</button>
     </div>`;
   const go = () => {
+    unlockAudio();
     const cc = document.getElementById('code').value.trim().toUpperCase().replace(/[^A-Z]/g, '');
     const nn = document.getElementById('name').value.trim().replace(/\s+/g, ' ');
     if (cc.length !== 4) return document.getElementById('err').textContent = 'El código tiene 4 letras.';
@@ -267,8 +298,9 @@ function stopTimer() { clearInterval(timerInt); timerInt = null; }
 
 /* ---------- Pantallas ---------- */
 function head() {
-  if (!view) return `<div class="head"><span class="me">${esc(myName)}</span><span>Sala ${esc(code)}</span></div>`;
-  return `<div class="head"><span class="me"><span class="dot" style="background:${view.color}"></span>${esc(view.name)}</span><span class="pill">${view.score} pts</span></div>`;
+  const soundBtn = `<button id="soundToggle" class="soundbtn" aria-label="Sonido">${soundOn ? '🔔' : '🔕'}</button>`;
+  if (!view) return `<div class="head"><span class="me">${esc(myName)}</span>${soundBtn}<span>Sala ${esc(code)}</span></div>`;
+  return `<div class="head"><span class="me"><span class="dot" style="background:${view.color}"></span>${esc(view.name)}</span>${soundBtn}<span class="pill">${view.score} pts</span></div>`;
 }
 function renderView(err) {
   stopTimer();
@@ -347,6 +379,7 @@ function renderView(err) {
       break;
     case 'countdown': {
       app.innerHTML = `${head()}<div class="center"><p class="big">¡Prepárate! 🎄</p><div class="cdnum" id="cdnum"></div></div>`;
+      if (v.startAt !== lastCountdownMelodyAt) { lastCountdownMelodyAt = v.startAt; SFX.start(); }
       let shown = null;
       const tick = () => {
         const el = document.getElementById('cdnum');
@@ -378,6 +411,13 @@ function renderView(err) {
       break;
     }
   }
+  const sb = document.getElementById('soundToggle');
+  if (sb) sb.onclick = () => {
+    soundOn = !soundOn;
+    store.set('mentiroso_sonido', soundOn ? '1' : '0');
+    sb.textContent = soundOn ? '🔔' : '🔕';
+    if (soundOn) unlockAudio();
+  };
 }
 
 showJoin();

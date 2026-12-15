@@ -521,7 +521,7 @@ const SFX = {
   tick: () => tone(880, .06, 'square', .05),
   lie: () => { tone(220, .35, 'sawtooth', .1); tone(150, .45, 'sawtooth', .1, .18); },
   truth: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .25, 'triangle', .15, i * .12)),
-  start: () => [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25].forEach((f, i) => tone(f, .22, 'triangle', .12, i * .22)),
+  start: () => [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25].forEach((f, i) => tone(f, .28, 'triangle', .12, i * .27)),
   house: () => { tone(500, .15, 'square', .06); tone(400, .2, 'square', .06, .15); },
   up: () => { tone(784, .12, 'triangle', .15); tone(1046, .16, 'triangle', .15, .08); },
   go: () => tone(1568, .3, 'triangle', .2)
@@ -687,7 +687,6 @@ function startGame() {
   S.round = 0;
   S.desempate = null; S.desempateN = 0; S.scoresNext = 'round';
   S.players.forEach(p => { p.score = 0; p.delta = 0; });
-  SFX.start();
   startRound();
 }
 function startRound() {
@@ -703,6 +702,7 @@ function startWritePhase() {
 function beginCountdown(done) {
   S.phase = 'countdown';
   S.countdownStart = Date.now();
+  SFX.start();
   render(); broadcast();
   setTimeout(() => { if (S.phase === 'countdown') done(); }, 3500);
 }
@@ -984,9 +984,9 @@ function renderCountdown() {
   </div>`;
   cdTimers.forEach(clearTimeout); cdTimers = [];
   const steps = [
-    { delay: 0, text: '3', sfx: SFX.tick },
-    { delay: 1000, text: '2', sfx: SFX.tick },
-    { delay: 2000, text: '1', sfx: SFX.tick },
+    { delay: 0, text: '3' },
+    { delay: 1000, text: '2' },
+    { delay: 2000, text: '1' },
     { delay: 3000, text: '¡YA!', sfx: SFX.go }
   ];
   steps.forEach(step => {
@@ -994,7 +994,7 @@ function renderCountdown() {
       if (S.phase !== 'countdown') return;
       const el = document.getElementById('cdnum');
       if (el) { el.textContent = step.text; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'cdPop 1s ease-out both'; }
-      step.sfx();
+      if (step.sfx) step.sfx();
     }, step.delay));
   });
 }
