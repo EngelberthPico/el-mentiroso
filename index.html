@@ -18,8 +18,9 @@
   .santa-hat .cone{position:absolute;left:16%;top:6%;width:56%;height:72%;background:var(--red);border-radius:52% 48% 48% 4% / 62% 58% 42% 42%;transform:rotate(-20deg)}
   .santa-hat .pom{position:absolute;left:2%;top:-2%;width:24%;height:24%;background:var(--snow);border-radius:50%;box-shadow:0 0 4px rgba(0,0,0,.15)}
   .santa-hat .brim{position:absolute;left:-8%;bottom:10%;width:116%;height:26%;background:var(--snow);border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-  a{display:block;width:min(340px,90vw);font-size:24px;font-weight:800;text-decoration:none;border-radius:999px;padding:16px;box-shadow:0 5px 0 #b8901a}
-  a.main{background:var(--yellow);color:var(--darkred);border:6px solid transparent;background-image:linear-gradient(var(--yellow),var(--yellow)),repeating-linear-gradient(45deg,#fff 0 10px,var(--red) 10px 20px);background-origin:border-box;background-clip:padding-box,border-box}
+  a{display:block;width:min(340px,90vw);font-size:24px;font-weight:800;text-decoration:none;border-radius:999px;padding:16px;box-shadow:0 5px 0 #b8901a;transition:transform .1s,box-shadow .1s}
+  a.main{background-color:transparent;color:var(--darkred);border:6px solid transparent;background-image:linear-gradient(var(--yellow),var(--yellow)),repeating-linear-gradient(45deg,#fff 0 10px,var(--red) 10px 20px);background-origin:border-box;background-clip:padding-box,border-box;background-repeat:no-repeat,no-repeat;box-shadow:0 8px 14px rgba(0,0,0,.45)}
+  a.main:active{transform:translateY(3px);box-shadow:0 3px 8px rgba(0,0,0,.45)}
   a.alt{background:var(--snow);color:var(--darkred);box-shadow:0 5px 0 rgba(0,0,0,.25)}
   p{opacity:.85;margin:0}
 </style>

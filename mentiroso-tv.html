@@ -41,8 +41,8 @@
   .wrap{flex-wrap:wrap}
   .seg button,.chip{background:rgba(0,0,0,.25);border:2px solid var(--line);border-radius:999px;padding:8px 22px;font-size:20px;font-weight:700}
   .seg button.on,.chip.on{background:var(--red);color:var(--snow);border-color:var(--red)}
-  .big{background:var(--yellow);color:var(--darkred);font-size:30px;font-weight:800;border-radius:999px;padding:14px 46px;border:6px solid transparent;background-image:linear-gradient(var(--yellow),var(--yellow)),repeating-linear-gradient(45deg,#fff 0 10px,var(--red) 10px 20px);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 6px 0 #b8901a;transition:transform .1s}
-  .big:active{transform:translateY(4px);box-shadow:0 2px 0 #b8901a}
+  .big{background-color:transparent;color:var(--darkred);font-size:30px;font-weight:800;border-radius:999px;padding:14px 46px;border:6px solid transparent;background-image:linear-gradient(var(--yellow),var(--yellow)),repeating-linear-gradient(45deg,#fff 0 10px,var(--red) 10px 20px);background-origin:border-box;background-clip:padding-box,border-box;background-repeat:no-repeat,no-repeat;box-shadow:0 8px 14px rgba(0,0,0,.45);transition:transform .1s,box-shadow .1s}
+  .big:active{transform:translateY(3px);box-shadow:0 3px 8px rgba(0,0,0,.45)}
   .ghost{background:transparent;border:2px solid var(--line);border-radius:999px;padding:8px 20px;font-size:18px;font-weight:700}
   .warn{color:#ffb4b4;font-size:17px}
   .warn.yellow{color:var(--yellow)}
@@ -54,6 +54,9 @@
   .blank{color:var(--yellow);white-space:nowrap}
   .timer{font-size:clamp(50px,7vw,110px);font-weight:800;color:var(--yellow);text-align:center;line-height:1}
   .timer.low{color:var(--red);animation:pulse .6s infinite}
+  .cdcat{font-size:clamp(28px,4vw,56px);font-weight:800;text-align:center;color:var(--yellow)}
+  .cdnum{font-size:clamp(140px,26vw,360px);font-weight:800;color:var(--yellow);line-height:1;text-align:center;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+  @keyframes cdPop{0%{transform:scale(2);opacity:0}25%{transform:scale(1);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:0}}
   .hint{text-align:center;font-size:clamp(18px,2vw,30px);opacity:.8}
   .players{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
   .pl{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);border-radius:999px;padding:8px 22px 8px 8px;font-size:clamp(18px,2vw,30px);font-weight:700;border:3px solid transparent;transition:all .3s}
@@ -520,7 +523,8 @@ const SFX = {
   truth: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .25, 'triangle', .15, i * .12)),
   start: () => [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25].forEach((f, i) => tone(f, .22, 'triangle', .12, i * .22)),
   house: () => { tone(500, .15, 'square', .06); tone(400, .2, 'square', .06, .15); },
-  up: () => { tone(784, .12, 'triangle', .15); tone(1046, .16, 'triangle', .15, .08); }
+  up: () => { tone(784, .12, 'triangle', .15); tone(1046, .16, 'triangle', .15, .08); },
+  go: () => tone(1568, .3, 'triangle', .2)
 };
 
 /* ----------------- Temporizador ----------------- */
@@ -623,6 +627,9 @@ function viewFor(p) {
   switch (S.phase) {
     case 'lobby': return { ...base, v: 'lobby', count: S.players.length };
     case 'tiebreak': return { ...base, v: 'tiebreak', names: tiebreakNames() };
+    case 'countdown':
+      if (S.desempate && !S.desempate.includes(p.id)) return { ...base, v: 'tiebreak', names: tiebreakNames() };
+      return { ...base, v: 'countdown', startAt: S.countdownStart };
     case 'write':
       if (S.desempate && !S.desempate.includes(p.id)) return { ...base, v: 'tiebreak', names: tiebreakNames() };
       if (S.lies[p.id]) return { ...base, v: 'sent', lie: S.lies[p.id] };
@@ -685,9 +692,19 @@ function startGame() {
 }
 function startRound() {
   S.round++; S.q = S.deck.shift(); markUsed(S.q.q);
-  S.lies = {}; S.votes = {}; S.options = []; S.phase = 'write';
+  S.lies = {}; S.votes = {}; S.options = [];
+  beginCountdown(startWritePhase);
+}
+function startWritePhase() {
+  S.phase = 'write';
   startTimer(S.cfg.write, toVote);
   render(); broadcast();
+}
+function beginCountdown(done) {
+  S.phase = 'countdown';
+  S.countdownStart = Date.now();
+  render(); broadcast();
+  setTimeout(() => { if (S.phase === 'countdown') done(); }, 3500);
 }
 function submitLie(p, text) {
   if (S.phase !== 'write' || S.lies[p.id]) return null;
@@ -789,9 +806,8 @@ function startTiebreakRound() {
   if (!S.deck.length) S.deck = buildDeck();
   if (!S.deck.length) S.deck = shuffle(PREGUNTAS.filter(q => S.cfg.cats.has(q.c)));
   S.q = S.deck.shift(); markUsed(S.q.q);
-  S.lies = {}; S.votes = {}; S.options = []; S.phase = 'write';
-  startTimer(S.cfg.write, toVote);
-  render(); broadcast();
+  S.lies = {}; S.votes = {}; S.options = [];
+  beginCountdown(startWritePhase);
 }
 
 /* ----------------- Pantallas ----------------- */
@@ -801,7 +817,7 @@ const chip = (p, cls = '', inner = '') => `<div class="pl ${cls}">${dot(p, inner
 const topBar = () => `<div class="top"><span>${S.desempate ? 'Ronda de desempate' : `Ronda ${S.round} de ${S.total}`}</span>${(isFinal() && !S.desempate) ? '<span class="badge">⭐ ¡RONDA FINAL! Puntos x2 ⭐</span>' : ''}<span>Sala ${S.code}</span></div>`;
 
 function render() {
-  ({ setup: renderSetup, lobby: renderLobby, tiebreak: renderTiebreak, write: renderWrite, vote: renderVote, reveal: renderReveal, scores: renderScores, final: renderFinal })[S.phase]();
+  ({ setup: renderSetup, lobby: renderLobby, tiebreak: renderTiebreak, countdown: renderCountdown, write: renderWrite, vote: renderVote, reveal: renderReveal, scores: renderScores, final: renderFinal })[S.phase]();
 }
 function roster() { return S.desempate ? S.players.filter(p => S.desempate.includes(p.id)) : S.players; }
 function updatePlayers() {
@@ -953,6 +969,34 @@ function kickPlayer(id) {
   S.players = S.players.filter(x => x.id !== id);
   renderLobby();
   broadcast();
+}
+
+let cdTimers = [];
+function renderCountdown() {
+  const cat = CATS[S.q.c] || '';
+  app.innerHTML = `
+  <div class="screen">
+    ${topBar()}
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh">
+      <div class="cdcat">${cat}</div>
+      <div class="cdnum" id="cdnum"></div>
+    </div>
+  </div>`;
+  cdTimers.forEach(clearTimeout); cdTimers = [];
+  const steps = [
+    { delay: 0, text: '3', sfx: SFX.tick },
+    { delay: 1000, text: '2', sfx: SFX.tick },
+    { delay: 2000, text: '1', sfx: SFX.tick },
+    { delay: 3000, text: '¡YA!', sfx: SFX.go }
+  ];
+  steps.forEach(step => {
+    cdTimers.push(setTimeout(() => {
+      if (S.phase !== 'countdown') return;
+      const el = document.getElementById('cdnum');
+      if (el) { el.textContent = step.text; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'cdPop 1s ease-out both'; }
+      step.sfx();
+    }, step.delay));
+  });
 }
 
 function renderWrite() {
